@@ -25,7 +25,42 @@
       --radius: 8px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+      }
+    }
+    *::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-track:hover {
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.32);
+      border-radius: 999px;
+      border: 3px solid transparent;
+      background-clip: content-box;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(148, 163, 184, 0.78);
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -72,6 +107,16 @@
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
+    }
+    .right-filter-quickbar {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.35);
+      flex-shrink: 0;
+    }
+    .right-filter-quickbar .btn-icon {
+      width: 100%;
+      justify-content: center;
     }
     .brand {
       display: flex;
@@ -1552,19 +1597,18 @@
     .lb-floating-pill {
       position: absolute;
       bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.85);
+      right: 20px;
+      background: rgba(15, 23, 42, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255,255,255,0.2);
       color: #cbd5e1;
-      padding: 5px 14px;
+      padding: 6px 14px;
       border-radius: 20px;
       font-size: 0.78rem;
       cursor: pointer;
       display: none;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.6);
       z-index: 35;
       user-select: none;
@@ -1574,25 +1618,461 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-      transform: translateX(-50%) translateY(-2px);
+      transform: translateY(-2px);
     }
-    .lb-footer-collapse-btn {
-      background: rgba(255,255,255,0.08);
+    .lb-pill-index {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .lb-floating-pill:hover .lb-pill-index {
+      color: rgba(255,255,255,0.9);
+    }
+    .lb-details-seg {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255,255,255,0.07);
       border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .lb-details-opt {
+      background: transparent;
+      border: none;
       color: var(--text-muted);
       padding: 3px 9px;
-      border-radius: 5px;
-      font-size: 0.74rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
       font-weight: 500;
       cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lb-details-opt:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+    .lb-details-opt.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .lb-footer.details-simple #lbTechRow,
+    .lb-footer.details-simple #lbTagsRow,
+    .lb-footer.details-simple #lbAiEditRow,
+    .lb-footer.details-simple #lbCommentRow {
+      display: none !important;
+    }
+    .lb-tech-pill {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: #cbd5e1;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+
+    /* DVD Disc & Chapter Menu (Videos Tab) */
+    .videos-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .videos-mode-seg {
+      display: inline-flex;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .videos-mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
       transition: all 0.15s;
     }
-    .lb-footer-collapse-btn:hover {
-      background: rgba(255,255,255,0.18);
+    .videos-mode-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .videos-mode-btn.active { background: var(--primary); color: #fff; }
+    .dvd-disc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .dvd-disc-card {
+      background: transparent;
+      border: none;
+    }
+    .dvd-disc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 4px 10px;
+      margin-bottom: 12px;
+      background: transparent;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .dvd-disc-header:hover .dvd-disc-title { color: #93c5fd; }
+    .dvd-disc-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text);
+      transition: color 0.15s;
+    }
+    .dvd-disc-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .dvd-disc-card.collapsed .dvd-chapters-list { display: none; }
+    .dvd-disc-card.collapsed .dvd-disc-header { margin-bottom: 0; }
+    .dvd-chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0;
+      background: transparent;
+    }
+    .dvd-chapters-list.detail-standalone {
+      padding: 0;
+      gap: 12px;
+      background: transparent;
+    }
+    .dvd-chapter-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .dvd-chapter-row:hover {
+      background: var(--surface-subtle);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .dvd-chapter-thumb {
+      position: relative;
+      width: clamp(230px, 19vw, 290px);
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .dvd-chapter-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dvd-chapter-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.22);
       color: #fff;
+      font-size: 1.35rem;
+      opacity: 0.85;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .dvd-chapter-row:hover .dvd-chapter-play {
+      opacity: 1;
+      background: rgba(0,0,0,0.38);
+    }
+    .dvd-chapter-dur {
+      position: absolute;
+      bottom: 5px;
+      right: 6px;
+      background: rgba(0,0,0,0.78);
+      color: #f8fafc;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .dvd-chapter-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dvd-chapter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .dvd-chapter-heading {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+    .dvd-chapter-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .dvd-year-pill {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      padding: 2px 9px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .dvd-blank-pill {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      padding: 2px 9px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+    }
+    .dvd-chapter-file {
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      margin-left: auto;
+    }
+    .dvd-chapter-desc {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2px 0;
+    }
+    .dvd-chapter-people {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 0;
+    }
+    .dvd-person-pill {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dvd-person-pill:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .dvd-preview-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-top: 4px;
+      width: 100%;
+    }
+    .dvd-preview-thumb {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 68px;
+      max-width: 120px;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0f172a;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .dvd-preview-thumb:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .dvd-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dvd-preview-ts {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: rgba(0,0,0,0.78);
+      color: #e2e8f0;
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 0px 4px;
+      border-radius: 3px;
+    }
+    @media (max-width: 640px) {
+      .dvd-chapter-row { flex-direction: column; }
+      .dvd-chapter-thumb { width: 100%; height: 160px; }
+      .dvd-chapter-file { margin-left: 0; }
+    }
+
+    /* Lightbox Video Chapter Scrubbing Strip */
+    .lb-video-player-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+    }
+    .lb-video-player-wrap video {
+      min-width: min(70vw, 900px);
+      min-height: min(55vh, 560px);
+      max-height: calc(100% - 86px);
+      max-width: 94vw;
+      background: #000;
+    }
+    video.lb-media-target {
+      min-width: min(70vw, 900px);
+      min-height: min(60vh, 620px);
+      max-width: 94vw;
+      max-height: 82vh;
+      background: #000;
+    }
+    .lb-chapters-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: min(1160px, 94vw);
+      padding: 6px 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      flex-shrink: 0;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    }
+    .lb-chapters-strip::-webkit-scrollbar {
+      height: 5px;
+    }
+    .lb-chapters-strip::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .lb-chapters-strip::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 4px;
+    }
+    .lb-chapters-strip::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.6);
+    }
+    .lb-chapter-thumb-btn {
+      position: relative;
+      flex-shrink: 0;
+      width: 86px;
+      height: 50px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #0f172a;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .lb-chapter-thumb-btn:hover {
+      border-color: rgba(96, 165, 250, 0.85);
+      transform: translateY(-2px);
+    }
+    .lb-chapter-thumb-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .lb-chapter-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lb-chapter-ts {
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      background: rgba(0,0,0,0.82);
+      color: #f8fafc;
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .timeline-rail.dvd-rail {
+      width: 90px;
+      align-items: stretch;
+      padding: 10px 4px;
+    }
+    .rail-dvd-item {
+      flex-shrink: 0;
+      padding: 5px 8px;
+      margin: 1px 2px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.15s;
+    }
+    .rail-dvd-item:hover {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+    .rail-dvd-item.active {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .rail-alpha-item {
+      flex-shrink: 0;
+      padding: 4px 6px;
+      margin: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .rail-alpha-item:hover {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+    .rail-alpha-item.active {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
     }
     .lb-btn.active {
       background: var(--primary);
@@ -1695,6 +2175,322 @@
       padding: 60px 20px;
       color: var(--text-muted);
     }
+
+    /* Person Bios & Family Tree */
+    .person-full-card { position: relative; }
+    .person-info-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      z-index: 2;
+    }
+    .person-info-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .person-life-sub {
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    .person-bio-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .person-bio-banner-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .person-bio-banner-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .person-bio-banner-body { flex: 1; min-width: 0; }
+    .person-bio-banner-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .person-bio-banner-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    #personBioModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(4px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .person-bio-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 540px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .person-bio-top { display: flex; align-items: center; gap: 14px; }
+    .person-bio-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .person-bio-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .person-bio-rel-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+    .person-bio-rel-lbl { color: var(--text-dim); font-weight: 600; min-width: 68px; }
+    .person-bio-rel-chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .person-bio-rel-chip:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Family Tree View */
+    .ft-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .ft-select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.84rem;
+    }
+    .ft-workspace {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .ft-side-panel {
+      width: 310px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 16px;
+    }
+    .ft-side-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .ft-back-full-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ft-back-full-btn:hover { filter: brightness(1.1); }
+    @media (max-width: 980px) {
+      .ft-workspace { flex-direction: column; }
+      .ft-side-panel { width: 100%; position: static; }
+    }
+    .ft-canvas {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      overflow: auto;
+      background: rgba(21, 24, 33, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 360px;
+      cursor: grab;
+    }
+    .ft-standalone-wrap {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .ft-standalone-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .ft-canvas.panning {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .ft-stage-wrap {
+      position: relative;
+      margin: 0 auto;
+    }
+    .ft-stage {
+      position: relative;
+      transform-origin: top left;
+    }
+    .ft-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ft-generations {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 64px;
+      min-width: max-content;
+      margin: 0 auto;
+    }
+    .ft-gen-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
+    }
+    .ft-couple {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      border: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+    .ft-heart { color: #f472b6; font-size: 0.85rem; }
+    .ft-node {
+      width: 122px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .ft-node:hover {
+      transform: translateY(-2px);
+      border-color: rgba(148, 163, 184, 0.45);
+      background: var(--surface-subtle);
+    }
+    .ft-node.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+      background: var(--surface-subtle);
+    }
+    .ft-node-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .ft-node-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .ft-node-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .ft-node-sub {
+      font-size: 0.69rem;
+      color: var(--text-dim);
+    }
   </style>
 </head>
 <body>
@@ -1702,8 +2498,7 @@
 <header>
   <div class="header-left">
     <div class="brand" onclick="switchNavTab('timeline'); clearAllFilters();">
-      <img src="assets/icon.png" alt="Drive Gallery" class="brand-icon">
-      <span class="brand-version" title="Gallery Build Version">v1.6</span>
+      <img src="assets/icon.png" alt="Drive Gallery v1.7" title="Drive Gallery v1.7" class="brand-icon">
     </div>
 
     <!-- The 5 Main Full Views -->
@@ -1751,11 +2546,6 @@
         <span>Size</span>
         <input type="range" id="sizeSlider" min="130" max="600" value="220" oninput="handleSizeChange(this.value)">
       </div>
-
-      <!-- People Tagged Filter -->
-      <button id="filterPeopleOnlyBtn" class="btn-icon" title="Show only photos with people tagged" onclick="togglePeopleOnlyFilter()">
-        <span>👤 Tagged Only</span>
-      </button>
     </div>
   </div>
 
@@ -1832,6 +2622,11 @@
         <button id="rtTagsBtn" class="rt-btn" onclick="switchRightTab('tags')">🏷️ Tags</button>
       </div>
     </div>
+    <div class="right-filter-quickbar">
+      <button id="filterPeopleOnlyBtn" class="btn-icon" title="Only show photos and videos with people tagged" onclick="togglePeopleOnlyFilter()">
+        <span>👤 Only With People</span>
+      </button>
+    </div>
     <div class="panel-scroll-content" id="rightFilterContent">
       <!-- People or Tags list injected here -->
     </div>
@@ -1846,8 +2641,10 @@
       <span id="lbZoomBadge" class="lb-zoom-badge">100%</span>
       <button class="lb-btn" id="lbResetZoomBtn" title="Reset Zoom" style="display: none;" onclick="resetZoom()">⟲</button>
       <button class="lb-btn" id="lbFullscreenBtn" title="Toggle Fullscreen (F)" onclick="toggleFullscreen(event)">⛶</button>
-      <button class="lb-btn active" id="lbInfoBtn" title="Toggle Details Panel (I)" onclick="toggleDetails(event)">ℹ</button>
-      <button class="lb-btn" title="Open Original Media" onclick="openOriginalMedia()">↗</button>
+      <button class="lb-btn active" id="lbInfoBtn" title="Cycle Details: Full / Simple / Hide (I)" onclick="toggleDetails(event)">ℹ</button>
+      <button class="lb-btn" id="lbPrintBtn" title="Print Photo (P)" onclick="printCurrentMedia()">🖨</button>
+      <button class="lb-btn" title="Open Original File" onclick="openOriginalMedia()">↗</button>
+      <button class="lb-btn" title="Open Containing Folder" onclick="openContainingFolder()">📁</button>
       <button class="lb-btn" title="Close (Esc)" onclick="closeLightbox()">&times;</button>
     </div>
   </div>
@@ -1856,13 +2653,15 @@
     <button class="lb-nav prev" title="Previous (Left Arrow)" onclick="navigateLightbox(-1)">❮</button>
     <div id="lbContent" class="lb-content"></div>
     <button class="lb-nav next" title="Next (Right Arrow)" onclick="navigateLightbox(1)">❯</button>
-    <div id="lbFloatingDetailsPill" class="lb-floating-pill" onclick="toggleDetails(event)">
+    <div id="lbFloatingDetailsPill" class="lb-floating-pill" onclick="toggleDetails(event)" title="Show Details (I)">
+      <span id="lbPillIndex" class="lb-pill-index"></span>
+      <span>•</span>
       <span>▲ Show Details</span>
     </div>
   </div>
 
   <div class="lb-footer" id="lbFooter">
-    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px;">
       <div class="lb-meta-row">
         <span id="lbDate"></span>
         <span>•</span>
@@ -1870,10 +2669,13 @@
         <span>•</span>
         <span id="lbIndex"></span>
       </div>
-      <button class="lb-footer-collapse-btn" id="lbFooterCollapseBtn" title="Collapse Details Section" onclick="toggleDetails(event)">
-        <span>Hide Details ▼</span>
-      </button>
+      <div class="lb-details-seg" id="lbDetailsSeg" title="Metadata detail level (I)">
+        <button class="lb-details-opt active" data-level="full" onclick="setDetailsLevel('full', event)">Full</button>
+        <button class="lb-details-opt" data-level="simple" onclick="setDetailsLevel('simple', event)">Simple</button>
+        <button class="lb-details-opt" data-level="hide" onclick="setDetailsLevel('hide', event)">Hide</button>
+      </div>
     </div>
+    <div id="lbTechRow" class="lb-meta-row" style="display: none; gap: 6px;"></div>
     <div id="lbAiEditRow" class="lb-meta-row" style="display: none; color: #e9d5ff; font-size: 0.82rem;">
       <span style="background: rgba(88, 28, 135, 0.75); border: 1px solid rgba(192, 132, 252, 0.5); padding: 2px 9px; border-radius: 12px; font-weight: 600;">✨ AI Edit</span>
       <span>This image has been restored or edited using AI.</span>
@@ -1938,9 +2740,30 @@
       <div class="crop-hint">Click & drag image inside square selection box • Scroll wheel to zoom</div>
       <div class="crop-actions">
         <button class="avatar-btn" onclick="closeCropModal()">Cancel</button>
-        <button class="avatar-btn" onclick="downloadCurrentCrop()" title="Download 400x400 JPG to place into .gallery-app/Custom Avatars/">💾 Download</button>
+        <button class="avatar-btn" onclick="downloadCurrentCrop()" title="Download 400x400 JPG to place into [Gallery Data]/Custom Avatars/">💾 Download</button>
         <button class="avatar-btn primary" onclick="applyCustomCrop()">✓ Apply Portrait</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div id="personBioModal" onclick="closePersonBioModal(event)">
+  <div class="person-bio-box" onclick="event.stopPropagation()">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+      <div class="person-bio-top">
+        <div class="person-bio-avatar" id="bioModalAvatar"></div>
+        <div>
+          <div style="font-size:1.15rem; font-weight:700; color:var(--text);" id="bioModalName"></div>
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;" id="bioModalDates"></div>
+        </div>
+      </div>
+      <button class="avatar-modal-close" onclick="closePersonBioModal()" title="Close">&times;</button>
+    </div>
+    <div id="bioModalNote" style="font-size:0.9rem; color:var(--text); line-height:1.5; white-space:pre-line;"></div>
+    <div id="bioModalRels" style="display:flex; flex-direction:column; gap:7px;"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+      <button class="avatar-btn" id="bioModalTreeBtn" style="display:none;">🌳 View in Tree</button>
+      <button class="avatar-btn" id="bioModalPhotosBtn" style="background:var(--primary); border-color:var(--primary); color:#fff;">📷 View Photos</button>
     </div>
   </div>
 </div>
@@ -1952,7 +2775,7 @@
 
 <script>
 // --- State ---
-const APP_VERSION = "1.6";
+const APP_VERSION = "1.7";
 const RAW_DATA = window.GALLERY_DATA || { items: [], people: [], tags: [], folders: [] };
 let pathOverrides = JSON.parse(localStorage.getItem("gallery_path_overrides") || "{}");
 let customAvatars = JSON.parse(localStorage.getItem("gallery_custom_avatars") || "{}");
@@ -1965,7 +2788,7 @@ let currentNavTab = 'timeline';
 let sortOrder = localStorage.getItem("gallery_sort_order") || "newest";
 
 // Active Filters (Preserved when switching between Timeline and Folders)
-let activePerson = null;     // e.g. "Brady"
+let activePeople = [];       // e.g. ["Brady", "Sarah"]
 let activeTag = null;        // e.g. "family"
 let activeFolder = null;     // e.g. "Example Images/Years/2004"
 let activeYearMonth = null;  // e.g. "2004-12"
@@ -2002,6 +2825,17 @@ let startPanY = 0;
 
 // --- Initialize ---
 function init() {
+  const isExcludedTag = t => /^AIEdit-ID:/i.test(String(t || '').trim());
+  if (Array.isArray(RAW_DATA.tags)) {
+    RAW_DATA.tags = RAW_DATA.tags.filter(t => !isExcludedTag(t && t.name));
+  }
+  if (Array.isArray(RAW_DATA.items)) {
+    RAW_DATA.items.forEach(it => {
+      if (Array.isArray(it.tags)) {
+        it.tags = it.tags.filter(t => !isExcludedTag(t));
+      }
+    });
+  }
   document.getElementById('badgeTotal').textContent = RAW_DATA.items.length;
   document.getElementById('badgeFolders').textContent = RAW_DATA.folders.length;
   document.getElementById('badgePeople').textContent = RAW_DATA.people.length;
@@ -2380,7 +3214,7 @@ function downloadCurrentCrop() {
     a.download = `${cropPersonName}.jpg`;
     a.href = canvas.toDataURL('image/jpeg', 0.95);
     a.click();
-    showToast(`Downloaded ${cropPersonName}.jpg (save to .gallery-app/Custom Avatars/)`);
+    showToast(`Downloaded ${cropPersonName}.jpg (save to [Gallery Data]/Custom Avatars/)`);
   } catch (err) {
     console.error("Download crop error:", err);
   }
@@ -2542,7 +3376,7 @@ function renderRightFilterPanel() {
     list.className = 'side-people-list';
     getSortedPeople().forEach(p => {
       const row = document.createElement('div');
-      row.className = 'side-person-row' + (activePerson === p.name ? ' selected' : '');
+      row.className = 'side-person-row' + (activePeople.includes(p.name) ? ' selected' : '');
 
       const avatarSrc = getPersonAvatar(p.name);
       const avatarHtml = renderAvatarHtml(avatarSrc, p.name, true);
@@ -2553,7 +3387,9 @@ function renderRightFilterPanel() {
         <div class="side-pcount">${p.count}</div>
       `;
       row.onclick = () => {
-        activePerson = (activePerson === p.name) ? null : p.name;
+        const idx = activePeople.indexOf(p.name);
+        if (idx >= 0) activePeople.splice(idx, 1);
+        else activePeople.push(p.name);
         renderRightFilterPanel();
         updateView();
       };
@@ -2699,6 +3535,8 @@ function applyCardSize(size) {
 // --- Left Timeline Rail: Collapses into Decades, Expands Active Decade to Years, Expands Active Year to Months ---
 function renderTimelineRail() {
   const rail = document.getElementById('timelineRail');
+  rail.classList.remove('dvd-rail');
+  rail.style.display = '';
   rail.innerHTML = '';
 
   const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -3116,8 +3954,8 @@ function getFilteredItems() {
     if (activeYearMonth) {
       if (!item.date || !item.date.startsWith(activeYearMonth)) return false;
     }
-    if (activePerson) {
-      if (!item.people || !item.people.includes(activePerson)) return false;
+    if (activePeople.length > 0) {
+      if (!item.people || !activePeople.every(p => item.people.includes(p))) return false;
     }
     if (onlyWithPeople) {
       if (!item.people || item.people.length === 0) return false;
@@ -3128,11 +3966,12 @@ function getFilteredItems() {
     if (searchQuery) {
       const matchName = item.name.toLowerCase().includes(searchQuery);
       const matchTitle = item.title && item.title.toLowerCase().includes(searchQuery);
+      const matchDvd = item.dvd && item.dvd.toLowerCase().includes(searchQuery);
       const matchComment = item.comment && item.comment.toLowerCase().includes(searchQuery);
       const matchFolder = item.folder.toLowerCase().includes(searchQuery);
       const matchPeople = item.people && item.people.some(p => p.toLowerCase().includes(searchQuery));
       const matchTags = item.tags && item.tags.some(t => t.toLowerCase().includes(searchQuery));
-      if (!matchName && !matchTitle && !matchComment && !matchFolder && !matchPeople && !matchTags) return false;
+      if (!matchName && !matchTitle && !matchDvd && !matchComment && !matchFolder && !matchPeople && !matchTags) return false;
     }
     return true;
   });
@@ -3147,14 +3986,24 @@ function getFilteredItems() {
 }
 
 // --- Main View Switcher ---
+let videosViewMode = null; // defaults to 'dvds' if DVD items exist, else 'detail'
+let collapsedDiscs = new Set();
+
+function setVideosViewMode(mode) {
+  videosViewMode = mode;
+  updateView();
+}
+
 function updateView() {
   renderFilterBar();
   displayedItems = getFilteredItems();
 
-  if (currentNavTab === 'timeline' || currentNavTab === 'videos') {
+  if (currentNavTab === 'timeline') {
     renderTimelineView();
     renderTimelineRail();
     if (cropMode === 'mosaic') scheduleMosaicLayout();
+  } else if (currentNavTab === 'videos') {
+    renderVideosView();
   } else if (currentNavTab === 'folders') {
     renderFoldersView();
     if (cropMode === 'mosaic') scheduleMosaicLayout();
@@ -3174,23 +4023,29 @@ function renderTimelineView() {
   container.innerHTML = '';
 
   if (currentNavTab === 'videos') {
-    titleEl.textContent = `Home Videos (${sortOrder === 'newest' ? 'Newest First' : 'Oldest First'})`;
+    titleEl.textContent = `Videos (${sortOrder === 'newest' ? 'Newest First' : 'Oldest First'})`;
   } else {
     titleEl.textContent = `Timeline (${sortOrder === 'newest' ? 'Newest First' : 'Oldest First'})`;
   }
   countEl.textContent = `${displayedItems.length} items`;
+
+  renderActivePersonBioBanner(container);
 
   if (displayedItems.length === 0) {
     renderEmptyState(container);
     return;
   }
 
-  const groups = {};
+  const groups = new Map();
   displayedItems.forEach(item => {
     let key = "Undated";
     let yearKey = "undated";
     let ymKey = "undated";
-    if (item.date && item.date.length >= 7) {
+    if (item.date_display && /^\d{4}$/.test(item.date_display)) {
+      key = item.date_display;
+      yearKey = item.date_display;
+      ymKey = item.date_display;
+    } else if (item.date && item.date.length >= 7) {
       const parts = item.date.split(" ")[0].split("-");
       if (parts.length >= 2) {
         const y = parts[0];
@@ -3201,13 +4056,13 @@ function renderTimelineView() {
         ymKey = `${y}-${parts[1]}`;
       }
     }
-    if (!groups[key]) groups[key] = { year: yearKey, ym: ymKey, items: [] };
-    groups[key].items.push(item);
+    if (!groups.has(key)) groups.set(key, { year: yearKey, ym: ymKey, items: [] });
+    groups.get(key).items.push(item);
   });
 
   const renderedDecades = new Set();
   const renderedYears = new Set();
-  for (const [groupName, groupData] of Object.entries(groups)) {
+  for (const [groupName, groupData] of groups.entries()) {
     const sec = document.createElement('div');
     sec.className = 'timeline-section';
     sec.id = `sec-ym-${groupData.ym}`;
@@ -3238,6 +4093,316 @@ function renderTimelineView() {
     sec.appendChild(grid);
     container.appendChild(sec);
   }
+}
+
+// --- 1b. Videos View (Timeline / Grid / Detail / DVDs Only) ---
+function createDetailVideoRow(item, isDvdView = false) {
+  const row = document.createElement('div');
+  row.className = 'dvd-chapter-row';
+
+  const thumbSrc = resolveThumb(item);
+  const rawTitle = item.title || '';
+  const isAutoDvdTitle = item.dvd && /^Disc\s+.+\s+•\s+Chapter\s+/i.test(rawTitle);
+  const showTitle = item.dvd ? (isAutoDvdTitle ? '' : rawTitle) : (rawTitle || item.name);
+  const yearStr = item.date_display || (item.date && item.date.length >= 4 ? item.date.slice(0, 4) : '');
+  const isBlank = item.comment && /^(blank|n\/a)$/i.test(item.comment.trim());
+
+  row.innerHTML = `
+    <div class="dvd-chapter-thumb">
+      <img src="${escapeHtml(thumbSrc)}" loading="lazy" alt="${escapeHtml(showTitle || item.name)}" onerror="this.style.opacity='0.2'">
+      <div class="dvd-chapter-play">▶</div>
+      ${item.duration ? `<span class="dvd-chapter-dur">${escapeHtml(item.duration)}</span>` : ''}
+    </div>
+    <div class="dvd-chapter-body">
+      <div class="dvd-chapter-top">
+        <div class="dvd-chapter-heading">
+          ${showTitle ? `<span class="dvd-chapter-name">${escapeHtml(showTitle)}</span>` : ''}
+          ${yearStr && !isBlank ? `<span class="dvd-year-pill">${escapeHtml(yearStr)}</span>` : ''}
+          ${item.dvd && !isDvdView ? `<span class="dvd-blank-pill">📀 ${escapeHtml(item.dvd)}</span>` : ''}
+          ${item.chapter !== undefined ? `<span class="dvd-blank-pill">Chapter ${escapeHtml(String(item.chapter))}</span>` : ''}
+          ${isBlank ? `<span class="dvd-blank-pill">Blank Track</span>` : ''}
+          <span class="dvd-chapter-file">${escapeHtml(item.name)}</span>
+        </div>
+      </div>
+      ${item.comment && !isBlank ? `<div class="dvd-chapter-desc">${escapeHtml(item.comment)}</div>` : ''}
+      ${item.people && item.people.length ? `<div class="dvd-chapter-people"></div>` : ''}
+      ${item.tags && item.tags.length ? `<div class="dvd-chapter-people">${item.tags.map(t => `<span class="dvd-blank-pill">🏷️ ${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+      ${item.chapters && item.chapters.length ? `<div class="dvd-preview-strip"></div>` : ''}
+    </div>
+  `;
+
+  const previewStrip = row.querySelector('.dvd-preview-strip');
+  if (previewStrip && item.chapters && item.chapters.length) {
+    const maxPreviews = 5;
+    const chs = item.chapters;
+    const picked = [];
+    if (chs.length <= maxPreviews) {
+      picked.push(...chs);
+    } else {
+      for (let i = 0; i < maxPreviews; i++) {
+        const idx = Math.round(i * (chs.length - 1) / (maxPreviews - 1));
+        picked.push(chs[idx]);
+      }
+    }
+    picked.forEach(([ts, chThumb]) => {
+      const m = Math.floor(ts / 60);
+      const s = Math.floor(ts % 60);
+      const h = Math.floor(m / 60);
+      const tsLabel = h > 0
+        ? `${h}:${String(m % 60).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+        : `${m}:${String(s).padStart(2, '0')}`;
+      const pBox = document.createElement('div');
+      pBox.className = 'dvd-preview-thumb';
+      pBox.title = `Jump to ${tsLabel}`;
+      pBox.innerHTML = `<img src="${escapeHtml(chThumb)}" loading="lazy" alt="${tsLabel}"><span class="dvd-preview-ts">${tsLabel}</span>`;
+      pBox.onclick = (e) => {
+        e.stopPropagation();
+        currentLightboxIndex = displayedItems.indexOf(item);
+        openLightbox(item, ts);
+      };
+      previewStrip.appendChild(pBox);
+    });
+  }
+
+  const peopleContainer = row.querySelector('.dvd-chapter-people');
+  if (peopleContainer && item.people && item.people.length) {
+    item.people.forEach(pName => {
+      const pill = document.createElement('span');
+      pill.className = 'dvd-person-pill';
+      pill.textContent = `👤 ${pName}`;
+      pill.title = `Filter by ${pName}`;
+      pill.onclick = (e) => {
+        e.stopPropagation();
+        if (!activePeople.includes(pName)) activePeople.push(pName);
+        renderRightFilterPanel();
+        updateView();
+      };
+      peopleContainer.appendChild(pill);
+    });
+  }
+
+  row.onclick = () => {
+    currentLightboxIndex = displayedItems.indexOf(item);
+    openLightbox(item);
+  };
+  return row;
+}
+
+function renderVideosView() {
+  const hasAnyDvd = RAW_DATA.items.some(it => it.type === 'video' && it.dvd);
+  if (!videosViewMode) {
+    videosViewMode = hasAnyDvd ? 'dvds' : 'detail';
+  }
+  if (videosViewMode === 'dvds' && !hasAnyDvd) {
+    videosViewMode = 'detail';
+  }
+
+  if (videosViewMode === 'timeline') {
+    const railEl = document.getElementById('timelineRail');
+    if (railEl) railEl.style.display = '';
+    renderTimelineView();
+    renderTimelineRail();
+    const container = document.getElementById('viewportContent');
+    if (container) container.insertBefore(buildVideosModeBar(hasAnyDvd), container.firstChild);
+    if (cropMode === 'mosaic') scheduleMosaicLayout();
+    return;
+  }
+
+  document.getElementById('viewportHeader').style.display = 'flex';
+  const titleEl = document.getElementById('viewportTitle');
+  const countEl = document.getElementById('viewportCount');
+  const container = document.getElementById('viewportContent');
+  const railEl = document.getElementById('timelineRail');
+
+  container.innerHTML = '';
+
+  const tagAnchorIds = (el, item, seenYears, seenYMs) => {
+    if (!item.date || item.date.length < 7) return;
+    const y = item.date.substring(0, 4);
+    const ym = item.date.substring(0, 7);
+    if (/^\d{4}$/.test(y) && !seenYears.has(y)) {
+      seenYears.add(y);
+      el.id = `sec-year-${y}`;
+    } else if (!seenYMs.has(ym)) {
+      seenYMs.add(ym);
+      el.id = `sec-ym-${ym}`;
+    }
+  };
+
+  if (videosViewMode === 'grid') {
+    titleEl.textContent = `Videos — Grid (${sortOrder === 'newest' ? 'Newest First' : 'Oldest First'})`;
+    countEl.textContent = `${displayedItems.length} videos`;
+    container.appendChild(buildVideosModeBar(hasAnyDvd));
+    if (displayedItems.length === 0) {
+      if (railEl) railEl.style.display = 'none';
+      renderEmptyState(container);
+      return;
+    }
+    const grid = document.createElement('div');
+    grid.className = 'media-grid';
+    const seenY = new Set(), seenYM = new Set();
+    displayedItems.forEach(item => {
+      const c = createMediaCard(item);
+      tagAnchorIds(c, item, seenY, seenYM);
+      grid.appendChild(c);
+    });
+    container.appendChild(grid);
+    renderTimelineRail();
+    if (cropMode === 'mosaic') scheduleMosaicLayout();
+    return;
+  }
+
+  if (videosViewMode === 'detail') {
+    titleEl.textContent = `Videos — Details (${sortOrder === 'newest' ? 'Newest First' : 'Oldest First'})`;
+    countEl.textContent = `${displayedItems.length} videos`;
+    container.appendChild(buildVideosModeBar(hasAnyDvd));
+    if (displayedItems.length === 0) {
+      if (railEl) railEl.style.display = 'none';
+      renderEmptyState(container);
+      return;
+    }
+    const list = document.createElement('div');
+    list.className = 'dvd-chapters-list detail-standalone';
+    const seenY = new Set(), seenYM = new Set();
+    displayedItems.forEach(item => {
+      const r = createDetailVideoRow(item);
+      tagAnchorIds(r, item, seenY, seenYM);
+      list.appendChild(r);
+    });
+    container.appendChild(list);
+    renderTimelineRail();
+    return;
+  }
+
+  // 'dvds' mode: strictly videos classified with item.dvd
+  const dvdItems = displayedItems.filter(it => it.dvd);
+  titleEl.textContent = 'Videos — DVDs';
+  countEl.textContent = `${dvdItems.length} DVD chapters`;
+  container.appendChild(buildVideosModeBar(hasAnyDvd));
+
+  if (dvdItems.length === 0) {
+    renderEmptyState(container);
+    return;
+  }
+
+  const dvdGroups = new Map();
+  dvdItems.forEach(item => {
+    if (!dvdGroups.has(item.dvd)) dvdGroups.set(item.dvd, []);
+    dvdGroups.get(item.dvd).push(item);
+  });
+
+  const sortedDiscNames = Array.from(dvdGroups.keys()).sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+  );
+
+  const orderedForLightbox = [];
+  const discList = document.createElement('div');
+  discList.className = 'dvd-disc-list';
+
+  sortedDiscNames.forEach((discName, idx) => {
+    const chapters = dvdGroups.get(discName).slice().sort((a, b) => {
+      const ca = a.chapter !== undefined ? String(a.chapter) : '';
+      const cb = b.chapter !== undefined ? String(b.chapter) : '';
+      if (ca && cb) {
+        const cmp = ca.localeCompare(cb, undefined, { numeric: true, sensitivity: 'base' });
+        if (cmp !== 0) return cmp;
+      }
+      return String(a.name).localeCompare(String(b.name), undefined, { numeric: true });
+    });
+    chapters.forEach(c => orderedForLightbox.push(c));
+
+    const years = Array.from(new Set(
+      chapters.map(c => (c.date && c.date.length >= 4 ? c.date.slice(0, 4) : '')).filter(Boolean)
+    )).sort();
+    const yearSpan = years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : (years[0] || '');
+
+    const card = document.createElement('div');
+    card.id = `dvd-disc-${idx}`;
+    card.className = 'dvd-disc-card' + (collapsedDiscs.has(discName) ? ' collapsed' : '');
+
+    const header = document.createElement('div');
+    header.className = 'dvd-disc-header';
+    header.innerHTML = `
+      <div class="dvd-disc-title">
+        <span>📀</span>
+        <span>${escapeHtml(discName)}</span>
+        ${yearSpan ? `<span class="dvd-year-pill">${escapeHtml(yearSpan)}</span>` : ''}
+      </div>
+      <div class="dvd-disc-meta">
+        <span>${chapters.length} ${chapters.length === 1 ? 'chapter' : 'chapters'}</span>
+        <span class="dvd-chevron">${collapsedDiscs.has(discName) ? '▶' : '▼'}</span>
+      </div>
+    `;
+    header.onclick = () => {
+      if (collapsedDiscs.has(discName)) collapsedDiscs.delete(discName);
+      else collapsedDiscs.add(discName);
+      card.classList.toggle('collapsed');
+      const chev = header.querySelector('.dvd-chevron');
+      if (chev) chev.textContent = card.classList.contains('collapsed') ? '▶' : '▼';
+    };
+    card.appendChild(header);
+
+    const chList = document.createElement('div');
+    chList.className = 'dvd-chapters-list';
+    chapters.forEach(item => {
+      chList.appendChild(createDetailVideoRow(item, true));
+    });
+    card.appendChild(chList);
+    discList.appendChild(card);
+  });
+
+  container.appendChild(discList);
+  displayedItems = orderedForLightbox;
+  renderDvdRail(sortedDiscNames);
+}
+
+function renderDvdRail(sortedDiscNames) {
+  const rail = document.getElementById('timelineRail');
+  if (!rail) return;
+  rail.innerHTML = '';
+  if (!sortedDiscNames || sortedDiscNames.length === 0) {
+    rail.classList.remove('dvd-rail');
+    rail.style.display = 'none';
+    return;
+  }
+  rail.classList.add('dvd-rail');
+  rail.style.display = '';
+
+  sortedDiscNames.forEach((discName, idx) => {
+    const item = document.createElement('div');
+    item.className = 'rail-dvd-item' + (idx === 0 ? ' active' : '');
+    item.textContent = discName;
+    item.title = discName;
+    item.onclick = () => {
+      rail.querySelectorAll('.rail-dvd-item').forEach(el => el.classList.remove('active'));
+      item.classList.add('active');
+      const card = document.getElementById(`dvd-disc-${idx}`);
+      if (card) {
+        if (collapsedDiscs.has(discName)) {
+          collapsedDiscs.delete(discName);
+          card.classList.remove('collapsed');
+          const chev = card.querySelector('.dvd-chevron');
+          if (chev) chev.textContent = '▼';
+        }
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    rail.appendChild(item);
+  });
+}
+
+function buildVideosModeBar(hasAnyDvd) {
+  const bar = document.createElement('div');
+  bar.className = 'videos-mode-bar';
+  bar.innerHTML = `
+    <div class="videos-mode-seg">
+      <button class="videos-mode-btn ${videosViewMode === 'timeline' ? 'active' : ''}" onclick="setVideosViewMode('timeline')">📅 Timeline</button>
+      <button class="videos-mode-btn ${videosViewMode === 'grid' ? 'active' : ''}" onclick="setVideosViewMode('grid')">⊞ Grid</button>
+      <button class="videos-mode-btn ${videosViewMode === 'detail' ? 'active' : ''}" onclick="setVideosViewMode('detail')">📋 Detail</button>
+      ${hasAnyDvd ? `<button class="videos-mode-btn ${videosViewMode === 'dvds' ? 'active' : ''}" onclick="setVideosViewMode('dvds')">📀 DVDs</button>` : ''}
+    </div>
+  `;
+  return bar;
 }
 
 // --- 2. Folders View (Organized by folder with Folder Tree on left) ---
@@ -3291,7 +4456,169 @@ function renderFoldersView() {
   }
 }
 
-// --- 3. Full Page View: People ---
+// --- 3. Full Page View: People & Family Tree ---
+let peopleViewMode = 'grid'; // 'grid' | 'tree'
+let ftFocusPerson = null;
+let ftBranchOnly = false;
+let ftZoom = null; // null = auto-fit to viewport width
+let ftSelectedPerson = null;
+
+function getPersonRecord(name) {
+  return (RAW_DATA.people || []).find(p => p.name === name) || null;
+}
+
+function hasPersonBio(p) {
+  return Boolean(p && (p.note || p.born || p.died || (p.spouses && p.spouses.length) || (p.parents && p.parents.length) || (p.children && p.children.length)));
+}
+
+function hasFamilyTreeData() {
+  return (RAW_DATA.people || []).some(p =>
+    (p.spouses && p.spouses.length) || (p.parents && p.parents.length) || (p.children && p.children.length)
+  );
+}
+
+function extractYearStr(val) {
+  if (!val) return '';
+  const m = String(val).match(/\b(1\d{3}|20\d{2})\b/);
+  return m ? m[1] : String(val).trim();
+}
+
+function formatPersonLifespan(p) {
+  if (!p) return '';
+  const b = extractYearStr(p.born);
+  const d = extractYearStr(p.died);
+  if (b && d) return `${b}–${d}`;
+  if (b) return `b. ${b}`;
+  if (d) return `d. ${d}`;
+  return '';
+}
+
+function getSiblings(name) {
+  const p = getPersonRecord(name);
+  if (!p || !p.parents || !p.parents.length) return [];
+  const sibs = new Set();
+  p.parents.forEach(parName => {
+    const par = getPersonRecord(parName);
+    if (par && par.children) {
+      par.children.forEach(c => { if (c !== name) sibs.add(c); });
+    }
+  });
+  return Array.from(sibs);
+}
+
+function jumpToFamilyTreeFocus(name) {
+  closePersonBioModal();
+  ftFocusPerson = name;
+  ftSelectedPerson = name;
+  ftBranchOnly = true;
+  ftZoom = null;
+  peopleViewMode = 'tree';
+  switchNavTab('people');
+}
+
+function renderActivePersonBioBanner(container) {
+  if (!activePeople || activePeople.length !== 1) return;
+  const p = getPersonRecord(activePeople[0]);
+  if (!hasPersonBio(p)) return;
+
+  const inTree = hasFamilyTreeData() && ((p.spouses && p.spouses.length) || (p.parents && p.parents.length) || (p.children && p.children.length));
+  const banner = document.createElement('div');
+  banner.className = 'person-bio-banner';
+  const avatarSrc = getPersonAvatar(p.name);
+  const life = formatPersonLifespan(p);
+  banner.innerHTML = `
+    <div class="person-bio-banner-avatar">${renderAvatarHtml(avatarSrc, p.name, false)}</div>
+    <div class="person-bio-banner-body">
+      <div class="person-bio-banner-title">
+        <span>${escapeHtml(p.name)}</span>
+        ${life ? `<span class="dvd-year-pill">${escapeHtml(life)}</span>` : ''}
+      </div>
+      ${p.note ? `<div class="person-bio-banner-note">${escapeHtml(p.note)}</div>` : ''}
+    </div>
+    <button class="avatar-btn" id="bannerMoreInfoBtn">${inTree ? '🌳 More Info &amp; Tree' : 'ℹ Details'}</button>
+  `;
+  banner.querySelector('#bannerMoreInfoBtn').onclick = (e) => {
+    if (inTree) {
+      jumpToFamilyTreeFocus(p.name);
+    } else {
+      openPersonBio(e, p.name);
+    }
+  };
+  container.appendChild(banner);
+}
+
+function openPersonBio(e, name) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  const p = getPersonRecord(name);
+  if (!p) return;
+
+  const modal = document.getElementById('personBioModal');
+  const av = document.getElementById('bioModalAvatar');
+  const nameEl = document.getElementById('bioModalName');
+  const datesEl = document.getElementById('bioModalDates');
+  const noteEl = document.getElementById('bioModalNote');
+  const relsEl = document.getElementById('bioModalRels');
+  const treeBtn = document.getElementById('bioModalTreeBtn');
+  const photosBtn = document.getElementById('bioModalPhotosBtn');
+
+  av.innerHTML = renderAvatarHtml(getPersonAvatar(p.name), p.name, false);
+  nameEl.textContent = p.name;
+  const life = formatPersonLifespan(p);
+  datesEl.textContent = [life, `${p.count} ${p.count === 1 ? 'item' : 'items'}`].filter(Boolean).join(' • ');
+  noteEl.textContent = p.note || '';
+  noteEl.style.display = p.note ? 'block' : 'none';
+
+  relsEl.innerHTML = '';
+  const relGroups = [
+    ['Parents', p.parents || []],
+    ['Spouse', p.spouses || []],
+    ['Siblings', getSiblings(p.name)],
+    ['Children', p.children || []],
+  ];
+  relGroups.forEach(([label, names]) => {
+    if (!names.length) return;
+    const row = document.createElement('div');
+    row.className = 'person-bio-rel-row';
+    row.innerHTML = `<span class="person-bio-rel-lbl">${label}:</span>`;
+    names.forEach(rn => {
+      const chip = document.createElement('span');
+      chip.className = 'person-bio-rel-chip';
+      chip.textContent = rn;
+      chip.onclick = () => openPersonBio(null, rn);
+      row.appendChild(chip);
+    });
+    relsEl.appendChild(row);
+  });
+
+  if (hasFamilyTreeData()) {
+    treeBtn.style.display = 'inline-flex';
+    treeBtn.onclick = () => jumpToFamilyTreeFocus(p.name);
+  } else {
+    treeBtn.style.display = 'none';
+  }
+
+  photosBtn.textContent = `📷 View Media (${p.count})`;
+  photosBtn.style.display = p.count > 0 ? 'inline-flex' : 'none';
+  photosBtn.onclick = () => {
+    closePersonBioModal();
+    activePeople = [p.name];
+    switchNavTab('timeline');
+  };
+
+  modal.style.display = 'flex';
+}
+
+function closePersonBioModal(e) {
+  if (e && e.target && e.target.id !== 'personBioModal') return;
+  const modal = document.getElementById('personBioModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function setPeopleViewMode(mode) {
+  peopleViewMode = mode;
+  if (currentNavTab === 'people') renderPeopleFullPage();
+}
+
 function setPeopleSort(sort) {
   peopleSort = sort;
   localStorage.setItem("gallery_people_sort", sort);
@@ -3304,6 +4631,9 @@ function renderPeopleFullPage() {
   const container = document.getElementById('viewportContent');
   container.innerHTML = '';
 
+  const showTreeToggle = hasFamilyTreeData();
+  if (peopleViewMode === 'tree' && !showTreeToggle) peopleViewMode = 'grid';
+
   const wrap = document.createElement('div');
   wrap.className = 'fullpage-view';
 
@@ -3311,20 +4641,41 @@ function renderPeopleFullPage() {
     <div class="fullpage-header">
       <div>
         <h2>People & Portraits</h2>
-        <p>Click on any person to view all photos and videos they appear in.</p>
+        <p>${peopleViewMode === 'tree' ? 'Explore family relationships and click any person for details or photos.' : 'Click on any person to view all photos and videos they appear in.'}</p>
       </div>
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">Sort:</span>
-        <div class="toggle-group" title="Sort People">
-          <button class="toggle-opt ${peopleSort === 'amount' ? 'active' : ''}" onclick="setPeopleSort('amount')">📊 By Amount</button>
-          <button class="toggle-opt ${peopleSort === 'first' ? 'active' : ''}" onclick="setPeopleSort('first')">🔤 First Name</button>
-          <button class="toggle-opt ${peopleSort === 'last' ? 'active' : ''}" onclick="setPeopleSort('last')">🔤 Last Name</button>
-        </div>
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        ${showTreeToggle ? `
+          <div class="toggle-group" title="People View Mode">
+            <button class="toggle-opt ${peopleViewMode === 'grid' ? 'active' : ''}" onclick="setPeopleViewMode('grid')">👥 Grid</button>
+            <button class="toggle-opt ${peopleViewMode === 'tree' ? 'active' : ''}" onclick="setPeopleViewMode('tree')">🌳 Family Tree</button>
+          </div>
+        ` : ''}
+        ${peopleViewMode === 'grid' ? `
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">Sort:</span>
+            <div class="toggle-group" title="Sort People">
+              <button class="toggle-opt ${peopleSort === 'amount' ? 'active' : ''}" onclick="setPeopleSort('amount')">📊 By Amount</button>
+              <button class="toggle-opt ${peopleSort === 'first' ? 'active' : ''}" onclick="setPeopleSort('first')">🔤 First Name</button>
+              <button class="toggle-opt ${peopleSort === 'last' ? 'active' : ''}" onclick="setPeopleSort('last')">🔤 Last Name</button>
+            </div>
+          </div>
+        ` : ''}
       </div>
     </div>
   `;
 
-  const sortedPeople = getSortedPeople();
+  if (peopleViewMode === 'tree') {
+    const rail = document.getElementById('timelineRail');
+    if (rail) {
+      rail.classList.remove('dvd-rail');
+      rail.style.display = 'none';
+    }
+    renderFamilyTree(wrap);
+    container.appendChild(wrap);
+    return;
+  }
+
+  const sortedPeople = getSortedPeople().filter(p => p.count > 0);
 
   const createPersonFullCard = (p) => {
     const card = document.createElement('div');
@@ -3332,21 +4683,30 @@ function renderPeopleFullPage() {
 
     const avatarSrc = getPersonAvatar(p.name);
     const avatarContent = renderAvatarHtml(avatarSrc, p.name, false);
+    const life = formatPersonLifespan(p);
+    const hasBio = hasPersonBio(p);
 
     card.innerHTML = `
+      ${hasBio ? `<button class="person-info-btn" title="About ${escapeHtml(p.name)}">i</button>` : ''}
       <div class="person-full-avatar">
         ${avatarContent}
       </div>
       <div class="person-full-name">${escapeHtml(p.name)}</div>
       <div class="person-full-count">${p.count} ${p.count === 1 ? 'photo' : 'photos'}</div>
+      ${life ? `<div class="person-life-sub">${escapeHtml(life)}</div>` : ''}
       <button class="person-change-btn" onclick="openAvatarPicker(event, '${escapeHtml(p.name)}')" title="Change portrait for ${escapeHtml(p.name)}">
         <span>📷 Change Photo</span>
       </button>
     `;
 
+    const infoBtn = card.querySelector('.person-info-btn');
+    if (infoBtn) {
+      infoBtn.onclick = (e) => openPersonBio(e, p.name);
+    }
+
     card.onclick = (e) => {
-      if (e.target.closest('.person-change-btn')) return;
-      activePerson = p.name;
+      if (e.target.closest('.person-change-btn') || e.target.closest('.person-info-btn')) return;
+      activePeople = [p.name];
       switchNavTab('timeline');
     };
     return card;
@@ -3359,14 +4719,24 @@ function renderPeopleFullPage() {
       const groupKey = info.hasLast ? info.key : "__other__";
       const groupLabel = info.hasLast ? info.label : "Other (Single Name)";
       if (!familyGroups.has(groupKey)) {
-        familyGroups.set(groupKey, { label: groupLabel, members: [] });
+        familyGroups.set(groupKey, { label: groupLabel, hasLast: info.hasLast, members: [] });
       }
       familyGroups.get(groupKey).members.push(p);
     });
 
+    const letterAnchors = [];
+    const seenLetters = new Set();
+
     familyGroups.forEach(group => {
       const sec = document.createElement('div');
       sec.className = 'timeline-section';
+      const letter = group.hasLast ? group.label.charAt(0).toUpperCase() : 'Other';
+      if (!seenLetters.has(letter)) {
+        seenLetters.add(letter);
+        const anchorId = `people-letter-${letter}`;
+        sec.id = anchorId;
+        letterAnchors.push({ letter, anchorId });
+      }
 
       const header = document.createElement('div');
       header.className = 'timeline-sec-header';
@@ -3379,7 +4749,13 @@ function renderPeopleFullPage() {
       sec.appendChild(groupGrid);
       wrap.appendChild(sec);
     });
+    renderPeopleAlphaRail(letterAnchors);
   } else {
+    const rail = document.getElementById('timelineRail');
+    if (rail) {
+      rail.classList.remove('dvd-rail');
+      rail.style.display = 'none';
+    }
     const grid = document.createElement('div');
     grid.className = 'people-full-grid';
     sortedPeople.forEach(p => grid.appendChild(createPersonFullCard(p)));
@@ -3387,6 +4763,759 @@ function renderPeopleFullPage() {
   }
 
   container.appendChild(wrap);
+}
+
+function renderPeopleAlphaRail(letterAnchors) {
+  const rail = document.getElementById('timelineRail');
+  if (!rail) return;
+  rail.classList.remove('dvd-rail');
+  rail.innerHTML = '';
+  if (!letterAnchors || letterAnchors.length === 0) {
+    rail.style.display = 'none';
+    return;
+  }
+  rail.style.display = 'flex';
+  letterAnchors.forEach(({ letter, anchorId }, idx) => {
+    const item = document.createElement('div');
+    item.className = 'rail-alpha-item' + (idx === 0 ? ' active' : '');
+    item.textContent = letter;
+    item.title = letter === 'Other' ? 'Jump to Other (Single Name)' : `Jump to last names starting with ${letter}`;
+    item.onclick = () => {
+      rail.querySelectorAll('.rail-alpha-item').forEach(el => el.classList.remove('active'));
+      item.classList.add('active');
+      const target = document.getElementById(anchorId);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    rail.appendChild(item);
+  });
+}
+
+function renderFamilyTree(wrap) {
+  const treePeople = (RAW_DATA.people || []).filter(p =>
+    (p.spouses && p.spouses.length) || (p.parents && p.parents.length) || (p.children && p.children.length)
+  );
+  if (treePeople.length === 0) return;
+
+  const byName = new Map();
+  treePeople.forEach(p => byName.set(p.name, p));
+
+  if (!ftFocusPerson || !byName.has(ftFocusPerson)) {
+    const rootCandidate = treePeople.find(p => (!p.parents || !p.parents.length) && p.children && p.children.length) || treePeople[0];
+    ftFocusPerson = rootCandidate.name;
+  }
+  if (!ftSelectedPerson || !byName.has(ftSelectedPerson)) {
+    ftSelectedPerson = ftFocusPerson;
+  }
+
+  // Scope to branch or full tree
+  let visibleNames = new Set(treePeople.map(p => p.name));
+  if (ftBranchOnly && ftFocusPerson && byName.has(ftFocusPerson)) {
+    visibleNames = new Set([ftFocusPerson]);
+    const fp = byName.get(ftFocusPerson);
+    const addAnc = (n, depth) => {
+      if (depth <= 0) return;
+      const rec = byName.get(n);
+      if (!rec) return;
+      (rec.parents || []).forEach(par => {
+        if (byName.has(par)) { visibleNames.add(par); addAnc(par, depth - 1); }
+      });
+    };
+    const addDesc = (n, depth) => {
+      if (depth <= 0) return;
+      const rec = byName.get(n);
+      if (!rec) return;
+      (rec.children || []).forEach(ch => {
+        if (byName.has(ch)) {
+          visibleNames.add(ch);
+          (byName.get(ch).spouses || []).forEach(sp => { if (byName.has(sp)) visibleNames.add(sp); });
+          addDesc(ch, depth - 1);
+        }
+      });
+    };
+    (fp.spouses || []).forEach(sp => { if (byName.has(sp)) visibleNames.add(sp); });
+    getSiblings(ftFocusPerson).forEach(s => { if (byName.has(s)) visibleNames.add(s); });
+    addAnc(ftFocusPerson, 2);
+    addDesc(ftFocusPerson, 2);
+  }
+
+  // Toolbar
+  const formatLastFirst = (name) => {
+    const parts = name.trim().split(/\s+/);
+    if (parts.length <= 1) return name;
+    const last = parts[parts.length - 1];
+    const first = parts.slice(0, -1).join(' ');
+    return `${last}, ${first}`;
+  };
+  const toolbar = document.createElement('div');
+  toolbar.className = 'ft-toolbar';
+  const sortedNames = Array.from(byName.keys()).sort((a, b) => formatLastFirst(a).localeCompare(formatLastFirst(b)));
+  toolbar.innerHTML = `
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">Person:</span>
+      <select id="ftFocusSelect" class="ft-select">
+        ${sortedNames.map(n => `<option value="${escapeHtml(n)}" ${n === ftSelectedPerson ? 'selected' : ''}>${escapeHtml(formatLastFirst(n))}</option>`).join('')}
+      </select>
+      ${ftBranchOnly ? `<button class="ft-back-full-btn" id="ftBackFullBtn">← Back to Full Tree</button>` : ''}
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div class="toggle-group">
+        <button class="toggle-opt" id="ftZoomOut" title="Zoom Out">−</button>
+        <button class="toggle-opt" id="ftZoomReset" title="100% Zoom">100%</button>
+        <button class="toggle-opt" id="ftZoomIn" title="Zoom In">+</button>
+        <button class="toggle-opt ${ftZoom === null ? 'active' : ''}" id="ftZoomFit" title="Fit Tree to Screen">⊡ Fit</button>
+      </div>
+      <div class="toggle-group">
+        <button class="toggle-opt ${!ftBranchOnly ? 'active' : ''}" id="ftModeFull">🌳 Full Tree</button>
+        <button class="toggle-opt ${ftBranchOnly ? 'active' : ''}" id="ftModeBranch">🔍 Focus Branch</button>
+      </div>
+    </div>
+  `;
+  wrap.appendChild(toolbar);
+
+  const focusOnPerson = (name) => {
+    ftFocusPerson = name;
+    ftSelectedPerson = name;
+    ftBranchOnly = true;
+    ftZoom = null;
+    renderPeopleFullPage();
+  };
+
+  toolbar.querySelector('#ftFocusSelect').onchange = (e) => focusOnPerson(e.target.value);
+  const backFullBtn = toolbar.querySelector('#ftBackFullBtn');
+  if (backFullBtn) backFullBtn.onclick = () => { ftBranchOnly = false; ftZoom = null; renderPeopleFullPage(); };
+  toolbar.querySelector('#ftModeFull').onclick = () => { ftBranchOnly = false; ftZoom = null; renderPeopleFullPage(); };
+  toolbar.querySelector('#ftModeBranch').onclick = () => { ftBranchOnly = true; ftZoom = null; renderPeopleFullPage(); };
+  toolbar.querySelector('#ftZoomOut').onclick = () => { ftZoom = Math.max(0.35, Number(((ftZoom || 1) - 0.15).toFixed(2))); renderPeopleFullPage(); };
+  toolbar.querySelector('#ftZoomIn').onclick = () => { ftZoom = Math.min(1.6, Number(((ftZoom || 1) + 0.15).toFixed(2))); renderPeopleFullPage(); };
+  toolbar.querySelector('#ftZoomReset').onclick = () => { ftZoom = 1; renderPeopleFullPage(); };
+  toolbar.querySelector('#ftZoomFit').onclick = () => { ftZoom = null; renderPeopleFullPage(); };
+
+  const workspace = document.createElement('div');
+  workspace.className = 'ft-workspace';
+  wrap.appendChild(workspace);
+
+  // Side Bio & Family panel (Focus Branch mode only)
+  const sel = byName.get(ftSelectedPerson);
+  if (ftBranchOnly && sel) {
+    const side = document.createElement('aside');
+    side.className = 'ft-side-panel';
+    const life = formatPersonLifespan(sel);
+    const siblings = getSiblings(sel.name);
+    const renderRelGroup = (label, list) => {
+      if (!list || list.length === 0) return '';
+      return `
+        <div>
+          <div class="ft-side-section-label">${label}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${list.map(n => `<button class="person-bio-rel-chip ft-rel-jump" data-name="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    };
+    side.innerHTML = `
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="ft-node-avatar" style="width:54px; height:54px; flex-shrink:0;">${renderAvatarHtml(getPersonAvatar(sel.name), sel.name, false)}</div>
+        <div style="min-width:0;">
+          <div style="font-weight:700; font-size:1.05rem; color:var(--text);">${escapeHtml(sel.name)}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">
+            ${[life, sel.count > 0 ? `${sel.count} media` : 'Family member'].filter(Boolean).map(escapeHtml).join(' • ')}
+          </div>
+        </div>
+      </div>
+      ${sel.born || sel.died ? `
+        <div style="font-size:0.84rem; color:var(--text-muted); display:flex; flex-direction:column; gap:2px; background:var(--surface-subtle); padding:8px 10px; border-radius:8px;">
+          ${sel.born ? `<div><strong style="color:var(--text);">Born:</strong> ${escapeHtml(sel.born)}</div>` : ''}
+          ${sel.died ? `<div><strong style="color:var(--text);">Died:</strong> ${escapeHtml(sel.died)}</div>` : ''}
+        </div>
+      ` : ''}
+      ${sel.note ? `<div style="font-size:0.86rem; line-height:1.45; color:var(--text);">${escapeHtml(sel.note)}</div>` : `<div style="font-size:0.82rem; color:var(--text-muted); font-style:italic;">No bio note added yet.</div>`}
+      ${renderRelGroup('Spouse', sel.spouses)}
+      ${renderRelGroup('Parents', sel.parents)}
+      ${renderRelGroup('Siblings', siblings)}
+      ${renderRelGroup('Children', sel.children)}
+      ${sel.count > 0 ? `<button class="avatar-btn" id="ftInspPhotosBtn" style="background:var(--primary); border-color:var(--primary); color:#fff; width:100%; justify-content:center; margin-top:4px;">📷 View Media (${sel.count})</button>` : ''}
+    `;
+    side.querySelectorAll('.ft-rel-jump').forEach(btn => {
+      btn.onclick = () => focusOnPerson(btn.getAttribute('data-name'));
+    });
+    const pBtn = side.querySelector('#ftInspPhotosBtn');
+    if (pBtn) {
+      pBtn.onclick = () => { activePeople = [sel.name]; switchNavTab('timeline'); };
+    }
+    workspace.appendChild(side);
+  }
+
+  // Assign generation depth (0 = oldest visible ancestors)
+  const gen = new Map();
+  const visArr = Array.from(visibleNames);
+  const getDepth = (name, visiting = new Set()) => {
+    if (gen.has(name)) return gen.get(name);
+    if (visiting.has(name)) return 0;
+    visiting.add(name);
+    const rec = byName.get(name);
+    const pars = (rec && rec.parents ? rec.parents : []).filter(p => visibleNames.has(p));
+    let d = 0;
+    if (pars.length > 0) {
+      d = 1 + Math.max(...pars.map(p => getDepth(p, visiting)));
+    }
+    visiting.delete(name);
+    gen.set(name, d);
+    return d;
+  };
+  visArr.forEach(n => getDepth(n));
+  // Align spouses to the same generation AND keep children strictly below parents
+  for (let pass = 0; pass < 6; pass++) {
+    visArr.forEach(n => {
+      const rec = byName.get(n);
+      (rec.spouses || []).forEach(sp => {
+        if (visibleNames.has(sp)) {
+          const g = Math.max(gen.get(n) || 0, gen.get(sp) || 0);
+          gen.set(n, g);
+          gen.set(sp, g);
+        }
+      });
+    });
+    visArr.forEach(n => {
+      const rec = byName.get(n);
+      const pars = (rec.parents || []).filter(p => visibleNames.has(p));
+      if (pars.length > 0) {
+        const minG = 1 + Math.max(...pars.map(p => gen.get(p) || 0));
+        if ((gen.get(n) || 0) < minG) gen.set(n, minG);
+      }
+    });
+  }
+
+  // Group into connected components (largest family cluster first) so unrelated families never interleave
+  const compId = new Map();
+  const rawComps = [];
+  visArr.forEach(start => {
+    if (compId.has(start)) return;
+    const queue = [start];
+    const members = [];
+    compId.set(start, -1);
+    while (queue.length) {
+      const cur = queue.shift();
+      members.push(cur);
+      const rec = byName.get(cur);
+      const neighbors = [...(rec.spouses || []), ...(rec.parents || []), ...(rec.children || [])];
+      neighbors.forEach(nb => {
+        if (visibleNames.has(nb) && !compId.has(nb)) {
+          compId.set(nb, -1);
+          queue.push(nb);
+        }
+      });
+    }
+    rawComps.push(members);
+  });
+
+  // Separate standalone couples/individuals (no parent-child links) from the main multi-gen tree in Full Tree mode
+  const hasParentChild = (members) => members.some(m => {
+    const r = byName.get(m);
+    return ((r.parents || []).some(p => visibleNames.has(p)) || (r.children || []).some(c => visibleNames.has(c)));
+  });
+  const comps = [];
+  const standaloneComps = [];
+  rawComps.forEach(members => {
+    if (!ftBranchOnly && !hasParentChild(members)) {
+      standaloneComps.push(members);
+    } else {
+      comps.push(members);
+    }
+  });
+  if (comps.length === 0 && standaloneComps.length > 0) {
+    comps.push(...standaloneComps.splice(0, standaloneComps.length));
+  }
+
+  comps.sort((a, b) => b.length - a.length || a[0].localeCompare(b[0]));
+  comps.forEach((members, idx) => members.forEach(m => compId.set(m, idx)));
+
+  const treeSet = new Set(comps.flat());
+  const treeArr = Array.from(treeSet);
+
+  // Pull shallow branches (like in-laws & their hanging subtrees) down to sit directly above their deeper children
+  for (let pass = 0; pass < 6; pass++) {
+    const byGenDesc = treeArr.slice().sort((a, b) => (gen.get(b) || 0) - (gen.get(a) || 0));
+    byGenDesc.forEach(n => {
+      const rec = byName.get(n);
+      const group = [n, ...(rec.spouses || []).filter(sp => treeSet.has(sp))];
+      const allKids = [];
+      group.forEach(m => {
+        (byName.get(m)?.children || []).forEach(c => {
+          if (treeSet.has(c) && !allKids.includes(c)) allKids.push(c);
+        });
+      });
+      if (allKids.length === 0) return;
+      const maxKidG = Math.max(...allKids.map(c => gen.get(c) || 0));
+      const curG = Math.max(...group.map(m => gen.get(m) || 0));
+      const targetG = maxKidG - 1;
+      if (targetG <= curG) return;
+
+      // Collect the hanging subtree (ancestors, spouses, and shallower descendants) without crossing into >= maxKidG
+      const sub = new Set(group);
+      const q = [...group];
+      let blocked = false;
+      while (q.length) {
+        const cur = q.shift();
+        const r = byName.get(cur);
+        const curNodeG = gen.get(cur) || 0;
+        for (const sp of (r.spouses || [])) {
+          if (!treeSet.has(sp) || sub.has(sp)) continue;
+          if ((gen.get(sp) || 0) >= maxKidG) { blocked = true; break; }
+          sub.add(sp);
+          q.push(sp);
+        }
+        if (blocked) break;
+        for (const par of (r.parents || [])) {
+          if (!treeSet.has(par) || sub.has(par)) continue;
+          if ((gen.get(par) || 0) >= curNodeG) { blocked = true; break; }
+          sub.add(par);
+          q.push(par);
+        }
+        if (blocked) break;
+        for (const ch of (r.children || [])) {
+          if (!treeSet.has(ch) || sub.has(ch)) continue;
+          const chG = gen.get(ch) || 0;
+          // Stop at the anchor children already at maxKidG (they stay put)
+          if (chG >= maxKidG) continue;
+          sub.add(ch);
+          q.push(ch);
+        }
+      }
+      if (blocked) return;
+
+      // Cap delta so every node in sub stays strictly above any external child
+      let delta = targetG - curG;
+      sub.forEach(m => {
+        const mG = gen.get(m) || 0;
+        (byName.get(m)?.children || []).forEach(ch => {
+          if (treeSet.has(ch) && !sub.has(ch)) {
+            const maxAllowed = (gen.get(ch) || 0) - 1 - mG;
+            if (maxAllowed < delta) delta = maxAllowed;
+          }
+        });
+      });
+      if (delta > 0) {
+        sub.forEach(m => gen.set(m, (gen.get(m) || 0) + delta));
+      }
+    });
+  }
+  // Normalize min generation to 0
+  const minTreeGen = Math.min(...treeArr.map(n => gen.get(n) || 0), 0);
+  if (minTreeGen > 0) {
+    treeArr.forEach(n => gen.set(n, (gen.get(n) || 0) - minTreeGen));
+  }
+
+  const maxGen = Math.max(...treeArr.map(n => gen.get(n) || 0), 0);
+  const canvas = document.createElement('div');
+  canvas.className = 'ft-canvas';
+  canvas.innerHTML = `<div class="ft-stage-wrap"><div class="ft-stage"><svg class="ft-lines"></svg><div class="ft-generations"></div></div></div>`;
+  const stageWrap = canvas.querySelector('.ft-stage-wrap');
+  const stage = canvas.querySelector('.ft-stage');
+  const gensWrap = canvas.querySelector('.ft-generations');
+  const nodeEls = new Map();
+
+  // Drag-to-pan on empty canvas space
+  let isPanning = false, panStartX = 0, panStartY = 0, panScrollL = 0, panScrollT = 0;
+  canvas.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.ft-node')) return;
+    isPanning = true;
+    canvas.classList.add('panning');
+    panStartX = e.clientX;
+    panStartY = e.clientY;
+    panScrollL = canvas.scrollLeft;
+    panScrollT = canvas.scrollTop;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!isPanning) return;
+    canvas.scrollLeft = panScrollL - (e.clientX - panStartX);
+    canvas.scrollTop = panScrollT - (e.clientY - panStartY);
+  });
+  window.addEventListener('mouseup', () => {
+    if (!isPanning) return;
+    isPanning = false;
+    canvas.classList.remove('panning');
+  });
+
+  const makeNodeEl = (pName) => {
+    const p = byName.get(pName);
+    const el = document.createElement('div');
+    el.className = 'ft-node' + (pName === ftSelectedPerson ? ' selected' : '');
+    const life = formatPersonLifespan(p);
+    el.innerHTML = `
+      <div class="ft-node-avatar">${renderAvatarHtml(getPersonAvatar(p.name), p.name, false)}</div>
+      <div class="ft-node-name">${escapeHtml(p.name)}</div>
+      <div class="ft-node-sub">${escapeHtml([life, p.count > 0 ? `${p.count} media` : ''].filter(Boolean).join(' • ') || 'Family')}</div>
+    `;
+    el.onclick = () => focusOnPerson(pName);
+    nodeEls.set(pName, el);
+    return el;
+  };
+
+  const unitSlot = new Map();
+  const unitHasVisibleKids = (members) => members.some(n =>
+    (byName.get(n)?.children || []).some(c => visibleNames.has(c))
+  );
+
+  for (let g = 0; g <= maxGen; g++) {
+    const row = document.createElement('div');
+    row.className = 'ft-gen-row';
+    const inGen = treeArr.filter(n => gen.get(n) === g).sort((a, b) => a.localeCompare(b));
+    const placed = new Set();
+    const units = [];
+    inGen.forEach(n => {
+      if (placed.has(n)) return;
+      const rec = byName.get(n);
+      const sp = (rec.spouses || []).find(s => visibleNames.has(s) && gen.get(s) === g && !placed.has(s));
+      if (sp) {
+        placed.add(n);
+        placed.add(sp);
+        units.push([n, sp]);
+      } else {
+        placed.add(n);
+        units.push([n]);
+      }
+    });
+
+    const getMemberParentSlot = (m) => {
+      const slots = (byName.get(m)?.parents || [])
+        .filter(par => unitSlot.has(par))
+        .map(par => unitSlot.get(par));
+      if (slots.length === 0) return Infinity;
+      return slots.reduce((s, v) => s + v, 0) / slots.length;
+    };
+
+    const getParentOrder = (members) => {
+      const slots = [];
+      members.forEach(m => {
+        const s = getMemberParentSlot(m);
+        if (s !== Infinity) slots.push(s);
+      });
+      if (slots.length === 0) return Infinity;
+      return slots.reduce((s, v) => s + v, 0) / slots.length;
+    };
+
+    // Orient spouses so the one whose parents are further left sits on the left
+    units.forEach(members => {
+      if (members.length === 2) {
+        const s0 = getMemberParentSlot(members[0]);
+        const s1 = getMemberParentSlot(members[1]);
+        if (s1 < s0) members.reverse();
+      }
+    });
+
+    units.sort((uA, uB) => {
+      const cA = compId.get(uA[0]) ?? 9999;
+      const cB = compId.get(uB[0]) ?? 9999;
+      if (cA !== cB) return cA - cB;
+      if (g === 0) {
+        const kA = unitHasVisibleKids(uA) ? 0 : 1;
+        const kB = unitHasVisibleKids(uB) ? 0 : 1;
+        if (kA !== kB) return kA - kB;
+      } else {
+        const pA = getParentOrder(uA);
+        const pB = getParentOrder(uB);
+        if (pA !== pB) return pA - pB;
+      }
+      return uA[0].localeCompare(uB[0]);
+    });
+
+    const rowUnits = [];
+    units.forEach((members, idx) => {
+      // Spread fractional slots so two children from different couples don't collide at the same integer
+      members.forEach((m, mi) => unitSlot.set(m, idx + mi * 0.1));
+      let uEl;
+      if (members.length === 2) {
+        uEl = document.createElement('div');
+        uEl.className = 'ft-couple';
+        uEl.appendChild(makeNodeEl(members[0]));
+        const heart = document.createElement('span');
+        heart.className = 'ft-heart';
+        heart.textContent = '♥';
+        uEl.appendChild(heart);
+        uEl.appendChild(makeNodeEl(members[1]));
+      } else {
+        uEl = makeNodeEl(members[0]);
+      }
+      row.appendChild(uEl);
+      rowUnits.push({ el: uEl, members, g });
+    });
+    gensWrap.appendChild(row);
+    if (!window._ftRowUnits) window._ftRowUnits = [];
+    window._ftRowUnits[g] = { row, units: rowUnits };
+  }
+  const allRowUnits = window._ftRowUnits || [];
+  window._ftRowUnits = null;
+
+  workspace.appendChild(canvas);
+
+  requestAnimationFrame(() => {
+    const svg = canvas.querySelector('.ft-lines');
+    if (!svg) return;
+    // Measure at unscaled 1:1 first
+    stage.style.transform = 'scale(1)';
+
+    // Align units under their parents (top-down + bottom-up relaxation) instead of centering each row independently
+    const UNIT_GAP = 20;
+    const unitMeta = new Map(); // memberName -> unitObj
+    allRowUnits.forEach(ru => {
+      if (!ru) return;
+      ru.rowH = Math.max(...ru.units.map(u => u.el.offsetHeight), 90);
+      let curX = 0;
+      ru.units.forEach(u => {
+        u.w = u.el.offsetWidth;
+        u.x = curX;
+        curX += u.w + UNIT_GAP;
+        u.members.forEach(m => unitMeta.set(m, u));
+      });
+    });
+
+    const resolveRowOverlaps = (ru, minGap) => {
+      if (!ru || ru.units.length === 0) return;
+      for (let i = 1; i < ru.units.length; i++) {
+        const prev = ru.units[i - 1];
+        const cur = ru.units[i];
+        const minX = prev.x + prev.w + minGap;
+        if (cur.x < minX) cur.x = minX;
+      }
+    };
+
+    const getParentCenterForUnit = (u) => {
+      const pCenters = [];
+      u.members.forEach(m => {
+        const pars = (byName.get(m)?.parents || []).filter(p => unitMeta.has(p));
+        if (pars.length >= 2) {
+          const u1 = unitMeta.get(pars[0]);
+          const u2 = unitMeta.get(pars[1]);
+          if (u1 === u2) {
+            pCenters.push(u1.x + u1.w / 2);
+          } else {
+            pCenters.push(((u1.x + u1.w / 2) + (u2.x + u2.w / 2)) / 2);
+          }
+        } else if (pars.length === 1) {
+          const u1 = unitMeta.get(pars[0]);
+          pCenters.push(u1.x + u1.w / 2);
+        }
+      });
+      if (pCenters.length === 0) return null;
+      return pCenters.reduce((a, b) => a + b, 0) / pCenters.length;
+    };
+
+    for (let iter = 0; iter < 5; iter++) {
+      // Top-down: center sibling blocks under their parents
+      for (let g = 1; g < allRowUnits.length; g++) {
+        const ru = allRowUnits[g];
+        if (!ru) continue;
+        // Group consecutive units sharing the same parent center
+        let i = 0;
+        while (i < ru.units.length) {
+          const pc = getParentCenterForUnit(ru.units[i]);
+          if (pc === null) { i++; continue; }
+          let j = i + 1;
+          while (j < ru.units.length) {
+            const pc2 = getParentCenterForUnit(ru.units[j]);
+            if (pc2 === null || Math.abs(pc2 - pc) > 1) break;
+            j++;
+          }
+          // Block [i..j-1] shares parent center pc
+          let blockW = 0;
+          for (let k = i; k < j; k++) blockW += ru.units[k].w + (k > i ? UNIT_GAP : 0);
+          let bx = pc - blockW / 2;
+          for (let k = i; k < j; k++) {
+            ru.units[k].x = bx;
+            bx += ru.units[k].w + UNIT_GAP;
+          }
+          i = j;
+        }
+        resolveRowOverlaps(ru, UNIT_GAP);
+      }
+
+      // Bottom-up: center parent units over their visible children, and pack unanchored siblings toward anchored ones
+      for (let g = allRowUnits.length - 2; g >= 0; g--) {
+        const ru = allRowUnits[g];
+        if (!ru) continue;
+        const hasKids = ru.units.map(u => u.members.some(m =>
+          (byName.get(m)?.children || []).some(ch => unitMeta.has(ch))
+        ));
+        ru.units.forEach((u, idx) => {
+          const childCenters = [];
+          u.members.forEach(m => {
+            (byName.get(m)?.children || []).forEach(ch => {
+              const cu = unitMeta.get(ch);
+              if (cu) childCenters.push(cu.x + cu.w / 2);
+            });
+          });
+          if (childCenters.length > 0) {
+            const avgC = (Math.min(...childCenters) + Math.max(...childCenters)) / 2;
+            u.x = avgC - u.w / 2;
+          }
+        });
+        resolveRowOverlaps(ru, UNIT_GAP);
+        // Pull units without deeper subtrees rightward if a right neighbor with children moved far right
+        for (let idx = ru.units.length - 2; idx >= 0; idx--) {
+          if (!hasKids[idx] || (ru.units[idx].members.length <= 2 && getParentCenterForUnit(ru.units[idx]) === getParentCenterForUnit(ru.units[idx + 1]))) {
+            const rightU = ru.units[idx + 1];
+            const curU = ru.units[idx];
+            const targetX = rightU.x - UNIT_GAP - curU.w;
+            if (curU.x < targetX && !hasKids[idx]) {
+              curU.x = targetX;
+            }
+          }
+        }
+        resolveRowOverlaps(ru, UNIT_GAP);
+      }
+    }
+
+    // Normalize X so minLeft = 0 and apply absolute positions within each row
+    let globalMinX = Infinity, globalMaxX = 0;
+    allRowUnits.forEach(ru => {
+      if (!ru) return;
+      ru.units.forEach(u => {
+        if (u.x < globalMinX) globalMinX = u.x;
+        if (u.x + u.w > globalMaxX) globalMaxX = u.x + u.w;
+      });
+    });
+    if (!isFinite(globalMinX)) globalMinX = 0;
+    const totalTreeW = Math.max(320, Math.ceil(globalMaxX - globalMinX));
+
+    allRowUnits.forEach(ru => {
+      if (!ru) return;
+      ru.row.style.display = 'block';
+      ru.row.style.position = 'relative';
+      ru.row.style.width = `${totalTreeW}px`;
+      ru.row.style.height = `${ru.rowH}px`;
+      ru.units.forEach(u => {
+        u.el.style.position = 'absolute';
+        u.el.style.left = `${Math.round(u.x - globalMinX)}px`;
+        u.el.style.top = '0px';
+      });
+    });
+
+    const sRect = stage.getBoundingClientRect();
+    const w = Math.max(totalTreeW, gensWrap.scrollWidth, stage.scrollWidth);
+    const h = Math.max(gensWrap.scrollHeight, stage.scrollHeight);
+    stage.style.width = `${w}px`;
+    stage.style.height = `${h}px`;
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+    svg.innerHTML = '';
+
+    // Group children by (childGen, parentSetKey) so each family gets one clean, staggered, color-coded bus
+    const groupsByChildGen = new Map();
+    treeArr.forEach(childName => {
+      const childRec = byName.get(childName);
+      const childEl = nodeEls.get(childName);
+      if (!childRec || !childEl) return;
+      const pars = (childRec.parents || []).filter(p => visibleNames.has(p) && nodeEls.has(p));
+      if (pars.length === 0) return;
+
+      const chBox = childEl.getBoundingClientRect();
+      const x2 = chBox.left - sRect.left + chBox.width / 2;
+      const y2 = chBox.top - sRect.top;
+
+      let x1 = 0, y1 = 0;
+      if (pars.length >= 2) {
+        const b1 = nodeEls.get(pars[0]).getBoundingClientRect();
+        const b2 = nodeEls.get(pars[1]).getBoundingClientRect();
+        const c1 = b1.left + b1.width / 2;
+        const c2 = b2.left + b2.width / 2;
+        // If parents are adjacent (same couple), use midpoint; otherwise use parent closest to child
+        if (Math.abs(c1 - c2) < 220) {
+          x1 = (c1 + c2) / 2 - sRect.left;
+          y1 = Math.max(b1.bottom, b2.bottom) - sRect.top;
+        } else {
+          const useFirst = Math.abs(c1 - (chBox.left + chBox.width / 2)) <= Math.abs(c2 - (chBox.left + chBox.width / 2));
+          const bp = useFirst ? b1 : b2;
+          x1 = bp.left - sRect.left + bp.width / 2;
+          y1 = bp.bottom - sRect.top;
+        }
+      } else {
+        const b1 = nodeEls.get(pars[0]).getBoundingClientRect();
+        x1 = b1.left - sRect.left + b1.width / 2;
+        y1 = b1.bottom - sRect.top;
+      }
+
+      const cg = gen.get(childName) || 0;
+      const pKey = pars.slice().sort().join('||');
+      if (!groupsByChildGen.has(cg)) groupsByChildGen.set(cg, new Map());
+      const genGroups = groupsByChildGen.get(cg);
+      if (!genGroups.has(pKey)) genGroups.set(pKey, { x1, y1, children: [] });
+      genGroups.get(pKey).children.push({ x2, y2 });
+    });
+
+    const palette = [
+      'rgba(96, 165, 250, 0.75)',
+      'rgba(52, 211, 153, 0.75)',
+      'rgba(251, 191, 36, 0.75)',
+      'rgba(167, 139, 250, 0.75)',
+      'rgba(244, 114, 182, 0.75)',
+      'rgba(45, 212, 191, 0.75)'
+    ];
+    let colorIdx = 0;
+
+    groupsByChildGen.forEach((genGroups) => {
+      const list = Array.from(genGroups.values()).sort((a, b) => a.x1 - b.x1);
+      const total = list.length;
+      const laneStep = Math.min(12, 42 / Math.max(1, total));
+      list.forEach((grp, idx) => {
+        const color = palette[colorIdx % palette.length];
+        colorIdx++;
+        const minY2 = Math.min(...grp.children.map(c => c.y2));
+        const rawMidY = minY2 - 12 - (total - 1 - idx) * laneStep;
+        const midY = Math.max(grp.y1 + 10, Math.min(minY2 - 8, rawMidY));
+
+        const xs = [grp.x1, ...grp.children.map(c => c.x2)];
+        const minX = Math.min(...xs);
+        const maxX = Math.max(...xs);
+
+        const dParts = [
+          `M ${grp.x1} ${grp.y1} L ${grp.x1} ${midY}`,
+          `M ${minX} ${midY} L ${maxX} ${midY}`,
+          ...grp.children.map(c => `M ${c.x2} ${midY} L ${c.x2} ${c.y2}`)
+        ];
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', dParts.join(' '));
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', '2.2');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(path);
+      });
+    });
+
+    // Apply zoom (auto-fit to canvas width when ftZoom === null)
+    const availW = Math.max(320, canvas.clientWidth - 44);
+    const activeZoom = ftZoom !== null ? ftZoom : Math.max(0.42, Math.min(1, availW / Math.max(1, w)));
+    stage.style.transform = `scale(${activeZoom})`;
+    stageWrap.style.width = `${Math.ceil(w * activeZoom)}px`;
+    stageWrap.style.height = `${Math.ceil(h * activeZoom)}px`;
+    const resetBtn = toolbar.querySelector('#ftZoomReset');
+    if (resetBtn) resetBtn.textContent = `${Math.round(activeZoom * 100)}%`;
+  });
+
+  // Render standalone couples/individuals neatly below the main tree
+  if (standaloneComps.length > 0) {
+    const stWrap = document.createElement('div');
+    stWrap.className = 'ft-standalone-wrap';
+    stWrap.innerHTML = `<div class="ft-side-section-label">Other Couples &amp; Family Units</div><div class="ft-standalone-grid"></div>`;
+    const grid = stWrap.querySelector('.ft-standalone-grid');
+    standaloneComps.sort((a, b) => a[0].localeCompare(b[0])).forEach(members => {
+      if (members.length === 2) {
+        const couple = document.createElement('div');
+        couple.className = 'ft-couple';
+        couple.appendChild(makeNodeEl(members[0]));
+        const heart = document.createElement('span');
+        heart.className = 'ft-heart';
+        heart.textContent = '♥';
+        couple.appendChild(heart);
+        couple.appendChild(makeNodeEl(members[1]));
+        grid.appendChild(couple);
+      } else {
+        members.forEach(m => grid.appendChild(makeNodeEl(m)));
+      }
+    });
+    wrap.appendChild(stWrap);
+  }
 }
 
 // --- 4. Full Page View: Tags ---
@@ -3488,7 +5617,7 @@ function createMediaCard(item) {
     ${item.type === 'video' ? `
       <div class="card-video-banner" title="${escapeHtml(displayTitle)}">
         <div class="card-video-top-line">
-          <span class="card-video-badge-pill">▶ VIDEO</span>
+          <span class="card-video-badge-pill">${item.dvd ? '📀 DVD' : '▶ VIDEO'}</span>
           ${item.duration ? `<span class="card-video-duration">${escapeHtml(item.duration)}</span>` : ''}
         </div>
         <div class="card-video-title">${escapeHtml(displayTitle)}</div>
@@ -3530,7 +5659,7 @@ function renderFilterBar() {
   const chips = document.getElementById('filterChips');
   chips.innerHTML = '';
 
-  const hasFilter = activePerson || onlyWithPeople || activeTag || activeFolder || activeYearMonth || searchQuery;
+  const hasFilter = activePeople.length > 0 || onlyWithPeople || activeTag || activeFolder || activeYearMonth || searchQuery;
   if (!hasFilter) {
     bar.classList.remove('visible');
     return;
@@ -3538,19 +5667,21 @@ function renderFilterBar() {
   bar.classList.add('visible');
 
   if (onlyWithPeople) {
-    chips.appendChild(createChip('👤 Has People Tagged', () => {
+    chips.appendChild(createChip('👤 Only With People', () => {
       onlyWithPeople = false;
       const btn = document.getElementById('filterPeopleOnlyBtn');
       if (btn) btn.classList.remove('active');
       updateView();
     }));
   }
-  if (activePerson) {
-    chips.appendChild(createChip(`👤 Person: ${activePerson}`, () => {
-      activePerson = null;
-      renderRightFilterPanel();
-      updateView();
-    }));
+  if (activePeople.length > 0) {
+    activePeople.forEach(pName => {
+      chips.appendChild(createChip(`👤 Person: ${pName}`, () => {
+        activePeople = activePeople.filter(x => x !== pName);
+        renderRightFilterPanel();
+        updateView();
+      }));
+    });
   }
   if (activeTag) {
     chips.appendChild(createChip(`🏷️ Tag: ${activeTag}`, () => {
@@ -3586,7 +5717,7 @@ function createChip(label, onRemove) {
 }
 
 function clearAllFilters() {
-  activePerson = null;
+  activePeople = [];
   onlyWithPeople = false;
   const peopleBtn = document.getElementById('filterPeopleOnlyBtn');
   if (peopleBtn) peopleBtn.classList.remove('active');
@@ -3615,7 +5746,7 @@ function clearSearch() {
 
 function renderEmptyState(container) {
   const activeList = [];
-  if (activePerson) activeList.push(`Person: ${activePerson}`);
+  if (activePeople.length > 0) activeList.push(`People: ${activePeople.join(' & ')}`);
   if (activeTag) activeList.push(`Tag: ${activeTag}`);
   if (activeFolder) activeList.push(`Folder: ${activeFolder}`);
   if (activeYearMonth) activeList.push(`Date: ${activeYearMonth}`);
@@ -3636,7 +5767,7 @@ function renderEmptyState(container) {
 }
 
 // --- LIGHTBOX (SHADOWBOX) WITH SCROLL-ZOOM AND DRAG-PAN ---
-function openLightbox(item) {
+function openLightbox(item, startTime = 0) {
   const lb = document.getElementById('lightbox');
   const content = document.getElementById('lbContent');
   const title = document.getElementById('lbTitle');
@@ -3650,7 +5781,7 @@ function openLightbox(item) {
   const displayTitle = item.title || item.name;
 
   title.textContent = displayTitle;
-  dateEl.textContent = item.date || 'Unknown Date';
+  dateEl.textContent = item.date_display || item.date || 'Unknown Date';
   
   if (item.type === 'video' && item.duration) {
     folderEl.textContent = `${item.folder} • ⏱️ ${item.duration}`;
@@ -3658,9 +5789,69 @@ function openLightbox(item) {
     folderEl.textContent = item.folder;
   }
   indexEl.textContent = `${currentLightboxIndex + 1} of ${displayedItems.length}`;
+  const pillIndexEl = document.getElementById('lbPillIndex');
+  if (pillIndexEl) pillIndexEl.textContent = `${currentLightboxIndex + 1} of ${displayedItems.length}`;
 
   if (item.type === 'video') {
-    content.innerHTML = `<video src="${escapeHtml(mediaSrc)}" controls autoplay class="lb-media-target"></video>`;
+    if (item.chapters && item.chapters.length > 0) {
+      content.innerHTML = `
+        <div class="lb-video-player-wrap">
+          <video id="lbVideo" src="${escapeHtml(mediaSrc)}" controls autoplay class="lb-media-target"></video>
+          <div class="lb-chapters-strip" id="lbChaptersStrip"></div>
+        </div>
+      `;
+      const strip = document.getElementById('lbChaptersStrip');
+      const vidEl = document.getElementById('lbVideo');
+      const btns = [];
+      item.chapters.forEach(([ts, chThumb]) => {
+        const btn = document.createElement('button');
+        btn.className = 'lb-chapter-thumb-btn';
+        btn.type = 'button';
+        const m = Math.floor(ts / 60);
+        const s = Math.floor(ts % 60);
+        const h = Math.floor(m / 60);
+        const tsLabel = h > 0
+          ? `${h}:${String(m % 60).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+          : `${m}:${String(s).padStart(2, '0')}`;
+        btn.title = `Jump to ${tsLabel}`;
+        btn.innerHTML = `<img src="${escapeHtml(chThumb)}" loading="lazy" alt="${tsLabel}"><span class="lb-chapter-ts">${tsLabel}</span>`;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          if (vidEl) {
+            vidEl.currentTime = ts;
+            vidEl.play().catch(() => {});
+          }
+        };
+        strip.appendChild(btn);
+        btns.push({ ts, btn });
+      });
+      strip.addEventListener('wheel', (e) => {
+        if (strip.scrollWidth > strip.clientWidth && Math.abs(e.deltaY) > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          strip.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+      if (vidEl) {
+        if (startTime > 0) {
+          const seekOnReady = () => {
+            try { vidEl.currentTime = startTime; } catch (e) {}
+          };
+          if (vidEl.readyState >= 1) seekOnReady();
+          else vidEl.addEventListener('loadedmetadata', seekOnReady, { once: true });
+        }
+        vidEl.addEventListener('timeupdate', () => {
+          const cur = vidEl.currentTime || 0;
+          let activeIdx = -1;
+          for (let i = 0; i < btns.length; i++) {
+            if (cur >= btns[i].ts) activeIdx = i;
+          }
+          btns.forEach((b, i) => b.btn.classList.toggle('active', i === activeIdx));
+        });
+      }
+    } else {
+      content.innerHTML = `<video src="${escapeHtml(mediaSrc)}" controls autoplay class="lb-media-target"></video>`;
+    }
   } else {
     content.innerHTML = `
       <div class="lb-media-wrap" id="lbMediaWrap">
@@ -3690,6 +5881,26 @@ function openLightbox(item) {
         box.addEventListener('mouseleave', () => setLightboxPersonHighlight(personName, false));
         facesLayer.appendChild(box);
       }
+    }
+  }
+
+  // Technical & camera metadata row (Lots mode)
+  const techRow = document.getElementById('lbTechRow');
+  if (techRow) {
+    const techParts = [];
+    if (item.w && item.h) techParts.push(`📐 ${item.w} × ${item.h}`);
+    if (item.size) techParts.push(`💾 ${formatFileSize(item.size)}`);
+    if (item.camera) techParts.push(`📷 ${item.camera}`);
+    if (item.focal) techParts.push(`🔭 ${item.focal}`);
+    if (item.fstop) techParts.push(`${item.fstop}`);
+    if (item.shutter) techParts.push(`⏱ ${item.shutter}`);
+    if (item.iso) techParts.push(`${item.iso}`);
+    if (techParts.length > 0) {
+      techRow.innerHTML = techParts.map(t => `<span class="lb-tech-pill">${escapeHtml(t)}</span>`).join('');
+      techRow.style.display = 'flex';
+    } else {
+      techRow.innerHTML = '';
+      techRow.style.display = 'none';
     }
   }
 
@@ -3726,7 +5937,7 @@ function openLightbox(item) {
       chip.addEventListener('mouseleave', () => setLightboxPersonHighlight(p, false));
       chip.onclick = () => {
         closeLightbox();
-        activePerson = p;
+        activePeople = [p];
         switchNavTab('timeline');
       };
       peopleChips.appendChild(chip);
@@ -3756,6 +5967,7 @@ function openLightbox(item) {
     tagsRow.style.display = 'none';
   }
 
+  applyDetailsLevel();
   lb.style.display = 'flex';
   lb.focus();
 }
@@ -3778,6 +5990,53 @@ function navigateLightbox(step) {
 function openOriginalMedia() {
   if (currentLightboxIndex >= 0 && displayedItems[currentLightboxIndex]) {
     window.open(resolvePath(displayedItems[currentLightboxIndex]), '_blank');
+  }
+}
+
+function openContainingFolder() {
+  if (currentLightboxIndex >= 0 && displayedItems[currentLightboxIndex]) {
+    const item = displayedItems[currentLightboxIndex];
+    const fileUrl = new URL(resolvePath(item), window.location.href).href;
+    const folderUrl = fileUrl.substring(0, fileUrl.lastIndexOf('/') + 1);
+    window.open(folderUrl, '_blank');
+  }
+}
+
+function formatFileSize(bytes) {
+  if (!bytes || bytes <= 0) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
+function printCurrentMedia() {
+  if (currentLightboxIndex < 0 || !displayedItems[currentLightboxIndex]) return;
+  const item = displayedItems[currentLightboxIndex];
+  if (item.type === 'video') {
+    showToast('Printing is only supported for photos.');
+    return;
+  }
+  const absUrl = new URL(resolvePath(item), window.location.href).href;
+  const win = window.open('', '_blank');
+  if (!win) {
+    showToast('Pop-up blocked. Please allow pop-ups to print.');
+    return;
+  }
+  const safeTitle = escapeHtml(item.title || item.name || 'Print Photo');
+  const safeSrc = escapeHtml(absUrl);
+  win.document.write(`<!DOCTYPE html><html><head><title>${safeTitle}</title><style>@page{margin:0.35in;}html,body{margin:0;padding:0;width:100%;height:100%;background:#fff;display:flex;align-items:center;justify-content:center;}img{max-width:100%;max-height:100vh;object-fit:contain;display:block;margin:auto;}</style></head><body><img id="pImg" src="${safeSrc}" alt="${safeTitle}"></body></html>`);
+  win.document.close();
+  const imgEl = win.document.getElementById('pImg');
+  const triggerPrint = () => {
+    win.focus();
+    win.print();
+  };
+  if (imgEl && imgEl.complete) {
+    setTimeout(triggerPrint, 80);
+  } else if (imgEl) {
+    imgEl.onload = () => setTimeout(triggerPrint, 80);
+    imgEl.onerror = () => { win.focus(); };
   }
 }
 
@@ -3854,7 +6113,8 @@ function setupZoomAndPan() {
       e.target.closest('.lb-floating-pill') ||
       e.target.closest('.lb-btn') ||
       e.target.closest('.lb-chip') ||
-      e.target.closest('.lb-footer-collapse-btn')
+      e.target.closest('.lb-details-seg') ||
+      e.target.closest('.lb-chapters-strip')
     ) {
       return;
     }
@@ -3955,30 +6215,49 @@ function setupZoomAndPan() {
   });
 }
 
-// --- Details Panel Expand / Collapse ---
-let detailsVisible = true;
+// --- Details Panel Level (Full / Simple / Hide) ---
+let detailsLevel = localStorage.getItem('gallery_details_level');
+const _legacyDetailMap = { lots: 'full', minimal: 'simple', none: 'hide' };
+if (_legacyDetailMap[detailsLevel]) detailsLevel = _legacyDetailMap[detailsLevel];
+if (!['full', 'simple', 'hide'].includes(detailsLevel)) {
+  detailsLevel = 'full';
+}
+
+function applyDetailsLevel() {
+  const footer = document.getElementById('lbFooter');
+  const pill = document.getElementById('lbFloatingDetailsPill');
+  const infoBtn = document.getElementById('lbInfoBtn');
+  const seg = document.getElementById('lbDetailsSeg');
+
+  const isVisible = detailsLevel !== 'hide';
+  if (footer) {
+    footer.classList.toggle('collapsed', !isVisible);
+    footer.classList.toggle('details-simple', detailsLevel === 'simple');
+  }
+  if (pill) pill.style.display = isVisible ? 'none' : 'inline-flex';
+  if (infoBtn) infoBtn.classList.toggle('active', isVisible);
+  if (seg) {
+    seg.querySelectorAll('.lb-details-opt').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.level === detailsLevel);
+    });
+  }
+}
+
+function setDetailsLevel(level, e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  if (!['full', 'simple', 'hide'].includes(level)) return;
+  detailsLevel = level;
+  try { localStorage.setItem('gallery_details_level', level); } catch (err) {}
+  applyDetailsLevel();
+}
+
 function toggleDetails(e) {
   if (e && e.stopPropagation) {
     e.stopPropagation();
   }
-
-  detailsVisible = !detailsVisible;
-  const footer = document.getElementById('lbFooter');
-  const pill = document.getElementById('lbFloatingDetailsPill');
-  const infoBtn = document.getElementById('lbInfoBtn');
-  const collapseBtn = document.getElementById('lbFooterCollapseBtn');
-
-  if (footer) footer.classList.toggle('collapsed', !detailsVisible);
-  if (pill) pill.style.display = detailsVisible ? 'none' : 'inline-flex';
-  if (infoBtn) infoBtn.classList.toggle('active', detailsVisible);
-  if (collapseBtn) {
-    const textSpan = collapseBtn.querySelector('span');
-    if (textSpan) {
-      textSpan.textContent = detailsVisible ? 'Hide Details ▼' : 'Show Details ▲';
-    } else {
-      collapseBtn.textContent = detailsVisible ? 'Hide Details ▼' : 'Show Details ▲';
-    }
-  }
+  const order = ['full', 'simple', 'hide'];
+  const next = order[(order.indexOf(detailsLevel) + 1) % order.length];
+  setDetailsLevel(next);
 }
 
 // --- Browser Fullscreen Toggle ---
@@ -4040,6 +6319,10 @@ function setupKeyboard() {
       if (e.key === 'i' || e.key === 'I') {
         e.preventDefault();
         toggleDetails();
+      }
+      if (e.key === 'p' || e.key === 'P') {
+        e.preventDefault();
+        printCurrentMedia();
       }
     }
   });

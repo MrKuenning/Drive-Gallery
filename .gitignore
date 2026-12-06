@@ -4,15 +4,15 @@ test flas drive
 # Example Drive media & generated gallery cache
 DRIVE_ROOT/Your Media Folders/*
 DRIVE_ROOT/Any Quantity Any Name/*
-DRIVE_ROOT/.gallery-app/thumbs/*
-DRIVE_ROOT/.gallery-app/avatars/*
+DRIVE_ROOT/\[Gallery Data\]/thumbs/*
+DRIVE_ROOT/\[Gallery Data\]/avatars/*
 DRIVE_ROOT/Test Media
-DRIVE_ROOT/.gallery-app/gallery_data.js
+DRIVE_ROOT/\[Gallery Data\]/gallery_data.js
 Releases
 Releases2
 
 # Compiled executables (distributed via GitHub Releases)
-DRIVE_ROOT/.gallery-app/*.exe
+DRIVE_ROOT/\[Gallery Data\]/*.exe
 
 
 # Python virtual environment

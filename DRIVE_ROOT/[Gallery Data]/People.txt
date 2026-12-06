@@ -1,0 +1,1876 @@
+# ==============================================================================
+# People.txt — Optional Person Bios & Family Tree Relationships
+# ==============================================================================
+# Fill in any fields you want for a person; leave any others blank.
+# Lines starting with # are comments and are ignored.
+#
+# Supported fields:
+#   Born:       Birth year or date (e.g. 1912 or May 4, 1912)
+#   Died:       Death year or date (leave blank if living)
+#   Spouse:     Comma-separated name(s) (automatically links both ways)
+#   Parents:    Comma-separated name(s) (you can also use Mother: / Father:)
+#   Children:   Comma-separated name(s) (automatically links both ways)
+#   Note:       Short bio or description (you can also use Bio: / Description:)
+#
+# Tips:
+#   - Names inside [brackets] should match the person's name in your photos.
+#   - You can also add new [Name] blocks for ancestors/relatives who have
+#     0 photos in the gallery — they will still appear in the Family Tree!
+#   - After editing this file, run "Update Gallery.bat" (or build_gallery.py).
+#
+# Example:
+# [Arthur Pendelton]
+# Born: 1912
+# Died: 1988
+# Spouse: Clara Pendelton
+# Children: Robert Pendelton, Mary Pendelton
+# Note: Worked on the railroad in Montana.
+# ==============================================================================
+
+[Liz Andrix]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Sherry Andrix]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Ben Baker]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Sarah Balaguy]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jay Baldwin]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Elara Minerva Barnes]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: born Daggett. Great-aunt of Brady King.
+
+[Hannah Boswell]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Bob Brandner]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Neda Brandner]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Elizabeth Adeline Brookover]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: born Daggett. Great-great-aunt of Brady King.
+
+[Aubrey Brown]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Mindy Brown]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Yvonne Campbell]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Katie Cannon]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Steven Cannon]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jeanette Sprout Chow]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Linda Coey]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Nathan Coey]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Rick Coey]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Kim Collins]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Bernice Ray Compton]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Aunt of Brady King.
+
+[Brielle Confer]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Clara's cousins]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Abigail Paddock Daggett]
+Born:
+Died:
+Spouse: Erastus Porter Daggett
+Parents: Theodore Paddock VanVlack, Mariah Mattee VanVlack
+Children: Lewis Van Vlack Daggett
+Note: born Van Vlack. Great-grandmother of Brady King.
+
+[Bill Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Burnice Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Byron Lewis Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Uncle of Brady King.
+
+[Charles Alcern Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Great-uncle of Brady King.
+
+[Charlie Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Chuck Daggett]
+Born:
+Died:
+Spouse: Jennie Daggett
+Parents:
+Children:
+Note:
+
+[Clarence E. Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Great-uncle of Brady King.
+
+[Cobert Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Cora Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: born Lott. Aunt of Brady King.
+
+[Cora Blanche Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Great-aunt of Brady King.
+
+[Darlington Quevadis Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Uncle of Brady King.
+
+[Delilah Daggett]
+Born:
+Died:
+Spouse: George Langley Daggett
+Parents:
+Children: Erastus Porter Daggett
+Note: born Alderidge. Great-great-grandmother of Brady King.
+
+[Dorothea Verona Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Aunt of Brady King.
+
+[Edward Benson Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Great-uncle of Brady King.
+
+[Erastus Porter Daggett]
+Born:
+Died:
+Spouse: Abigail Paddock Daggett
+Parents: George Langley Daggett, Delilah Daggett
+Children: Lewis Van Vlack Daggett
+Note: Great-grandfather of Brady King.
+
+[Ethan Allen Daggett]
+Born:
+Died:
+Spouse: Fannie Daggett
+Parents:
+Children: George Langley Daggett
+Note: Direct ancestor (5 generations) of Brady King.
+
+[Ethel Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Fannie Daggett]
+Born:
+Died:
+Spouse: Ethan Allen Daggett
+Parents:
+Children: George Langley Daggett
+Note: born Heindrich. Direct ancestor (5 generations) of Brady King.
+
+[Fonda Grace Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: born Cox. Aunt of Brady King.
+
+[Gary Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[George Langley Daggett]
+Born:
+Died:
+Spouse: Delilah Daggett
+Parents: Ethan Allen Daggett, Fannie Daggett
+Children: Erastus Porter Daggett
+Note: Great-great-grandfather of Brady King.
+
+[Holly daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jennie Daggett]
+Born:
+Died:
+Spouse: Chuck Daggett
+Parents:
+Children:
+Note:
+
+[Johnny Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Lewis Van Vlack Daggett]
+Born:
+Died:
+Spouse: Lura L. Daggett
+Parents: Erastus Porter Daggett, Abigail Paddock Daggett
+Children: Thelma King
+Note: Grandfather of Brady King.
+
+[Lura L. Daggett]
+Born:
+Died:
+Spouse: Lewis Van Vlack Daggett
+Parents:
+Children: Thelma King
+Note: born Underwood. Grandmother of Brady King.
+
+[Mary A. Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: born Angus. Great-grandfather's wife of Brady King.
+
+[Otto Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Rosa Myrtle Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Great-aunt of Brady King.
+
+[Stephanie Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Virgil Daggett]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Lisa Daniels]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Roger Hendrik's daughter]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Darcy DeLong]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Dianne]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Dixie]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Lorinda Dougan]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Scott Dronsfield]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Bonnie Dye]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Ronnie Dye]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Esty]
+Born:
+Died:
+Spouse:
+Parents: Dewey King, Thelma King
+Children:
+Note: Sister of Brady, Roger, and Earnie King; buried at Mayberry cemetery.
+
+[Mrs. Evans (neighbor)]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Aurora Fagen]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Marilyn Faller]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Erin Galbier]
+Born: 1987-07
+Died:
+Spouse:
+Parents: Archie Walker, Susan Walker
+Children:
+Note:
+
+[Jack Gasgallo]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Vivian Gasgallo]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Kristen Gibson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Dalka Gipson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[helen Gipson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Kathy Goetz]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Joanne Kittlewell Gray]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jill Harris]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Roger Hendricks]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Nancy Hide]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Penny Hollingsworth]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Olene Howe]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Clayton Huber]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Verna Huber]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Antelmo Irace]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Uncle of Brady King.
+
+[Delbert Irace]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Cousin of Brady King.
+
+[Delbert Franklin Elmo Irace]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Cousin of Brady King.
+
+[Diana PRICILLA Dorthea Irace]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Cousin of Brady King.
+
+[Dorman Lional Victor Irace]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Cousin of Brady King.
+
+[Dorman Victor Irace]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Cousin of Brady King.
+
+[Frank Joseph Irace]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Uncle of Brady King.
+
+[Keith Lynn Irace]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Cousin of Brady King.
+
+[Barbra Johnson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Melody Johnson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Rick Johnson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Kelly]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Laura Keplinger]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[David Kettlewell]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jackie Kettlewell]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[John H. Kettlewell]
+Born:
+Died:
+Spouse: Olga Lenora Kettlewell
+Parents:
+Children:
+Note: Uncle of Brady King.
+
+[Olga Lenora Kettlewell]
+Born:
+Died:
+Spouse: John H. Kettlewell
+Parents:
+Children:
+Note: born Daggett. Aunt of Brady King.
+
+[Brady King]
+Born: 1930-05-01
+Died:
+Spouse: Clara King
+Parents: Dewey King, Thelma King
+Children: Susan Walker, Carol Kuenning
+Note: Known as Papaw. Celebrated his 60th birthday in May 1990 and 70th in 2000.
+
+[Clara King]
+Born: 1931-10-19
+Died: 2022-06-01
+Spouse: Brady King
+Parents: Clark May, Tersie May
+Children: Susan Walker, Carol Kuenning
+Note: Known as Grandma. Birth name: Clara Helen May. Born at Scotch Hill, Preston, WV. Died in Columbus, Franklin, Ohio. Residence: Westerville, Ohio, USA.
+
+[David King]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Dewey King]
+Born:
+Died:
+Spouse: Thelma King
+Parents:
+Children: Brady King, Roger King, Earnie King, Esty
+Note: Father of Brady, Roger, Earnie, and Esty; buried at Mayberry cemetery.
+
+[Dwayne Brady King]
+Born:
+Died:
+Spouse:
+Parents: Earnie King, Karlene King
+Children:
+Note: Graduated with a Master's degree from Baylor in 1990.
+
+[Earnie King]
+Born:
+Died:
+Spouse: Karlene King
+Parents: Dewey King, Thelma King
+Children: Dwayne Brady King
+Note: Brother of Brady and Roger King; celebrated 25th wedding anniversary with Karlene in 1990.
+
+[Edith King]
+Born:
+Died:
+Spouse: Roger King
+Parents:
+Children:
+Note: Celebrated 50th wedding anniversary with Roger in 1999.
+
+[Janet King]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Karlene King]
+Born:
+Died:
+Spouse: Earnie King
+Parents:
+Children: Dwayne Brady King
+Note: Celebrated 25th wedding anniversary with Earnie in 1990.
+
+[Neil King]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Roger King]
+Born:
+Died:
+Spouse: Edith King
+Parents: Dewey King, Thelma King
+Children:
+Note: Brother of Brady and Earnie King; celebrated 50th wedding anniversary with Edith in 1999.
+
+[Shannon? King]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Thelma King]
+Born:
+Died:
+Spouse: Dewey King
+Parents: Lewis Van Vlack Daggett, Lura L. Daggett
+Children: Brady King, Roger King, Earnie King, Esty
+Note: born Daggett. Mother of Brady, Roger, Earnie, and Esty; buried at Mayberry cemetery.
+
+[Adam Kuenning]
+Born:
+Died:
+Spouse: Natalie Kuenning
+Parents: Robert Kuenning, Carol Kuenning
+Children: Bennett Kuenning
+Note:
+
+[Aspen Kuenning]
+Born: 1981-06-15
+Died:
+Spouse: Brady Kuenning
+Parents:
+Children: Jaina Kuenning, Joel Kuenning
+Note:
+
+[Brady Kuenning]
+Born: 1985-01-08
+Died:
+Spouse: Aspen Kuenning
+Parents: Robert Kuenning, Carol Kuenning
+Children: Jaina Kuenning, Joel Kuenning
+Note: Celebrated his 11th birthday in January 1996.
+
+[Cari Kuenning]
+Born:
+Died:
+Spouse: Isaac Kuenning
+Parents:
+Children:
+Note:
+
+[Carol Kuenning]
+Born: 1959-02-08
+Died:
+Spouse: Robert Kuenning
+Parents: Brady King, Clara King
+Children: Brady Kuenning, Andrea Smith, Adam Kuenning, Isaac Kuenning
+Note:
+
+[Howard Kuenning]
+Born: 1911
+Died: 2000
+Spouse: Mary Kuenning
+Parents:
+Children: Robert Kuenning, Rick Kuenning, Douglas Kuenning
+Note: Lived in Hampton and Petersburg, Virginia.
+
+[Isaac Kuenning]
+Born: 1998
+Died:
+Spouse: Cari Kuenning
+Parents: Robert Kuenning, Carol Kuenning
+Children:
+Note:
+
+[Jaina Kuenning]
+Born: 2014-10-14
+Died:
+Spouse:
+Parents: Brady Kuenning, Aspen Kuenning
+Children:
+Note:
+
+[Kara Kuenning]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Mary Kuenning]
+Born: 1918
+Died: 2007
+Spouse: Howard Kuenning
+Parents:
+Children: Robert Kuenning, Rick Kuenning, Douglas Kuenning
+Note: Maiden name: Mary Theresa Scalia. Lived in Hampton and Petersburg, Virginia.
+
+[Mary Susan Kuenning]
+Born:
+Died:
+Spouse:
+Parents: Rick Kuenning
+Children:
+Note:
+
+[Natalie Kuenning]
+Born:
+Died:
+Spouse: Adam Kuenning
+Parents:
+Children: Bennett Kuenning
+Note:
+
+[Rick Kuenning]
+Born:
+Died:
+Spouse: Jan Kuenning
+Parents: Howard Kuenning, Mary Kuenning
+Children:
+Note: Visited in Carlyle, PA.
+
+[Robert Kuenning]
+Born: 1956-08-18
+Died:
+Spouse: Carol Kuenning
+Parents: Howard Kuenning, Mary Kuenning
+Children: Brady Kuenning, Andrea Smith, Adam Kuenning, Isaac Kuenning
+Note: Lived in Hampton, VA and Ester, AK.
+
+[Mary Linton]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Robby Linton]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Robeert Linton]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Stacy ? Linton]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jennifer Longo]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Kathy Love]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Becky Lowe]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Anthelma (Ann) Vanda Sheila Malinics]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: born Irace. Cousin of Brady King.
+
+[Anthelma Vanda Sheila MALINICS]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: born Irace. Cousin of Brady King.
+
+[Amanda Martin]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Dan Martin]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Sandy Martin]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Aldo May]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Bob May]
+Born:
+Died:
+Spouse: Helen May
+Parents:
+Children:
+Note:
+
+[Bruce May]
+Born:
+Died:
+Spouse: Sally May
+Parents:
+Children:
+Note:
+
+[Cheryl May]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Clark May]
+Born: 1885-02-16
+Died: 1965-06-25
+Spouse: Tersie May
+Parents: Richard Clark May, Mary Elizabeth May
+Children: Clara King
+Note: Full name: Clark Eugene May. Born in Preston County, West Virginia, USA. Died in Wood County, West Virginia, USA. Buried at Scotch Hill, Preston County, West Virginia, USA.
+
+[Gloria May]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Helen May]
+Born:
+Died:
+Spouse: Bob May
+Parents:
+Children:
+Note:
+
+[Joyce May]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Karen May]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Mary Elizabeth May]
+Born:
+Died:
+Spouse: Richard Clark May
+Parents:
+Children: Clark May
+Note:
+
+[Mildred May]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Patty May]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Richard Clark May]
+Born:
+Died:
+Spouse: Mary Elizabeth May
+Parents:
+Children: Clark May
+Note:
+
+[Roy May]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Ruth May]
+Born:
+Died:
+Spouse: Herbert Smith
+Parents:
+Children:
+Note:
+
+[Sally May]
+Born:
+Died:
+Spouse: Bruce May
+Parents:
+Children:
+Note:
+
+[Tersie May]
+Born:
+Died:
+Spouse: Clark May
+Parents:
+Children: Clara King
+Note: Full maiden name: Tersie Mabel Miller
+
+[Ruth McCann]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jim McGuiggan]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Linda Meyers]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Mike]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Gay Miller]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Leota Miller]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[William Miller]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Diane Mullins]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jeffery Mullins]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Bonnie Murrill]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Melissa Nelson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Noah]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Hannah Overman]
+Born: 1991-06
+Died:
+Spouse: Tyler Overman
+Parents: Archie Walker, Susan Walker
+Children: Timothy Overman
+Note:
+
+[Timothy Overman]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Tyler Overman]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Esther Pet]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Malachi Pet]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Chuck Peterson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Cheryl Prichard]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Chris Reid]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jim Roberts]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Thelma Daggett King Roberts]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Suzanne Rogers]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Merna Rohana]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Carita Rosebeary]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Emery Schramm]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Twelva Schworm]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Sharon]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Grandma May's sister]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Andrea Smith]
+Born: 1981-08-05
+Died:
+Spouse: James Smith
+Parents: Robert Kuenning, Carol Kuenning
+Children: Clara Smith, Lydia Smith, Gideon Smith
+Note: Graduated from Matanuska College in 2000.
+
+[Ann Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Bobby Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Cecil Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Clara Smith]
+Born:
+Died:
+Spouse:
+Parents: James Smith, Andrea Smith
+Children:
+Note:
+
+[Gerald Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Gideon Smith]
+Born:
+Died:
+Spouse:
+Parents: James Smith, Andrea Smith
+Children:
+Note:
+
+[Glenn Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Herbert Smith]
+Born:
+Died:
+Spouse: Ruth May
+Parents:
+Children:
+Note:
+
+[James Smith]
+Born:
+Died:
+Spouse: Andrea Smith
+Parents:
+Children: Clara Smith, Lydia Smith, Gideon Smith
+Note:
+
+[Jeremy Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Lydia Smith]
+Born:
+Died:
+Spouse:
+Parents: James Smith, Andrea Smith
+Children:
+Note:
+
+[Roy Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Ruth Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Sally Smith]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Mariah (May) Delilah Somerville]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: Great-aunt of Brady King.
+
+[Lee Sprout]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Martha Sprout]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Justin Spurlin]
+Born:
+Died:
+Spouse:
+Parents:
+Children: Lucian Spurlin, Merrill
+Note:
+
+[Lucian Spurlin]
+Born:
+Died:
+Spouse:
+Parents: Justin Spurlin
+Children:
+Note:
+
+[Oletta Spurlin]
+Born:
+Died:
+Spouse: Stephen Spurlin
+Parents:
+Children: Justin Spurlin, Aspen Kuenning, Carita Rosebeary
+Note:
+
+[Stephen Spurlin]
+Born:
+Died:
+Spouse: Oletta Spurlin
+Parents:
+Children: Justin Spurlin, Aspen Kuenning, Carita Rosebeary
+Note:
+
+[Dale Star]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Lylan Star]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Mini King Stump]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Carrie E Summers]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note: born Daggett. Great-aunt of Brady King.
+
+[Sharon King Thomblin]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Caroline Tippens]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jeff Tomblin]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Mariah Mattee VanVlack]
+Born:
+Died:
+Spouse: Theodore Paddock VanVlack
+Parents:
+Children: Abigail Paddock Daggett
+Note: born Aldrich. Great-great-grandmother of Brady King.
+
+[Theodore Paddock VanVlack]
+Born:
+Died:
+Spouse: Mariah Mattee VanVlack
+Parents:
+Children: Abigail Paddock Daggett
+Note: Great-great-grandfather of Brady King.
+
+[Abel Walker]
+Born: 1994-11
+Died:
+Spouse:
+Parents: Archie Walker, Susan Walker
+Children:
+Note:
+
+[Archie Walker]
+Born:
+Died:
+Spouse: Susan Walker
+Parents:
+Children: Erin Galbier, Hannah Overman, Abel Walker, Samuel Walker
+Note: Birthday in early March (March 5).
+
+[Elaine Walker]
+Born:
+Died:
+Spouse: Richard Walker
+Parents:
+Children: Archie Walker
+Note:
+
+[Richard Walker]
+Born:
+Died:
+Spouse: Elaine Walker
+Parents:
+Children: Archie Walker
+Note:
+
+[Samuel Walker]
+Born: 1999-06-22
+Died:
+Spouse:
+Parents: Archie Walker, Susan Walker
+Children:
+Note: Born at St. Ann's.
+
+[Susan Walker]
+Born:
+Died:
+Spouse: Archie Walker
+Parents: Brady King, Clara King
+Children: Erin Galbier, Hannah Overman, Abel Walker, Samuel Walker
+Note: Birthday in May (often celebrated with Brady King).
+
+[Becky Wanger]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Janna Wharton]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Robin Wier]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Aunt Inez Williamson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Martin Williamson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Mary Kathern Williamson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Dottie Wilson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Jim Wilson]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:
+
+[Brandon Young]
+Born:
+Died:
+Spouse:
+Parents:
+Children:
+Note:

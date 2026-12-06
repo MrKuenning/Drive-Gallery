@@ -1,0 +1,213 @@
+==============================================================================
+  How to Make Your Own Drive Photo & Video Gallery
+==============================================================================
+
+It couldn't be easier — just copy ONE file to your drive and run it.
+
+
+==============================================================================
+  Quick Instructions
+==============================================================================
+
+Place build_gallery.exe in the root of the drive you want to make the gallery
+for and run it. It will prompt you for any info it needs.
+
+
+==============================================================================
+  Step by Step
+==============================================================================
+
+1. Add Your Media
+   Put any photos or videos you want onto your external drive, thumbdrive, or
+   folder (organized however you like).
+
+2. Copy & Run One File
+   Copy ONE of these files from [Gallery Data] to the root of your new drive
+   and run it:
+   - build_gallery.exe  (Windows — no installation needed)
+   - build_gallery.py   (Windows, Mac, or Linux — requires Python)
+
+   Follow the prompts. It will NOT touch or modify your original photos or
+   videos — it only creates the gallery alongside them.
+
+3. Done!
+   Once it finishes, your drive will have one new file and one new folder:
+   - Open Photo Gallery.html   (double-click to view your gallery)
+   - [Gallery Data]            (holds thumbnails, people, and app files)
+
+   Note:
+   - Both build_gallery.exe and build_gallery.py copy themselves into
+     [Gallery Data] and automatically remove themselves from the drive root
+     when setup finishes.
+
+4. Updating Later
+   If you add, remove, or reorganize photos or videos later, just open the
+   [Gallery Data] folder and run Update Gallery.bat (or build_gallery.exe /
+   build_gallery.py). Any of these will quickly refresh only what changed.
+
+5. Removing the Gallery
+   If you decide you don't want it anymore or want to start over, just delete
+   "Open Photo Gallery.html" and the "[Gallery Data]" folder. Your original
+   photos and videos will remain untouched.
+
+That's it — copy one file, run it, and enjoy your offline photo and video
+gallery!
+
+
+==============================================================================
+  FAQ
+==============================================================================
+
+Q: What is the difference between running build_gallery.exe and build_gallery.py?
+
+A: - They both run the same code and do the same thing; however,
+     build_gallery.exe is a standalone Windows app with everything bundled
+     inside (no Python or extra installs required).
+
+   - build_gallery.py is the cross-platform Python script for Windows, macOS,
+     or Linux (requires Python, and will offer to install any missing helper
+     libraries automatically).
+
+Q: What actually happens when I run build_gallery.exe?
+
+A: 1. It opens a setup window showing the media folders and total
+      photos/videos found on your drive.
+   2. After you click Create Gallery, it creates the [Gallery Data] folder
+      (containing Gallery.html, thumbnails, face avatars, and the
+      gallery_data.js index) plus Open Photo Gallery.html in the root.
+   3. It scans the metadata of your photos and videos to find any tags and
+      creates an index of the files and tags for searching and filtering in
+      the gallery. This is all saved in the gallery_data.js file.
+   4. Your original photos and videos are never modified.
+   5. When finished, it saves a copy of itself in [Gallery Data] for future
+      updates and automatically removes itself from the root.
+
+
+==============================================================================
+  Advanced Features
+==============================================================================
+
+All advanced features are 100% optional. If you don't create these extra
+files, the gallery simply hides those features and stays clean and simple.
+After adding or editing any of these files, run Update Gallery.bat (or
+build_gallery.exe / build_gallery.py) to refresh your gallery.
+
+
+1. Adding People Descriptions (People.txt)
+------------------------------------------------------------------------------
+Add birth/death dates and short bios for people (helpful for older family
+photos where relatives may need context).
+
+Where to put it:
+  Create a plain text file named People.txt inside [Gallery Data]\People.txt
+  (or place it in the drive root before first-run setup and it will be moved
+  into [Gallery Data] automatically).
+
+Format:
+  [Person Name]
+  Born: 1912
+  Died: 1988
+  Note: Worked on the railroad in Montana and loved woodworking.
+
+Supported fields:
+  - Born:         Birth year or full date (e.g. 1912 or May 4, 1912)
+  - Died:         Death year or full date (leave blank if living)
+  - Note:         Short bio (aliases: Bio:, Description:)
+
+How it looks in the gallery:
+  - People cards show a subtle birth/death year and an "i" info button.
+  - Filtering the Timeline to one person shows a subtle bio banner at the top.
+
+
+2. Making a Family Tree (People.txt)
+------------------------------------------------------------------------------
+Add relationship lines inside the same [Person Name] blocks in People.txt to
+unlock the interactive "Family Tree" toggle inside the People tab.
+
+Relationship fields:
+  - Spouse:       Comma-separated spouse/partner name(s)
+  - Parents:      Comma-separated parent name(s) (aliases: Parent:, Mother:, Father:)
+  - Children:     Comma-separated child name(s) (alias: Child:)
+
+Example:
+  [Arthur Pendelton]
+  Born: 1912
+  Died: 1988
+  Spouse: Clara Pendelton
+  Children: Robert Pendelton, Mary Pendelton
+  Note: Worked on the railroad in Montana.
+
+  [Clara Pendelton]
+  Born: 1915
+  Died: 1994
+  Note: Grew up in Helena and loved gardening.
+
+Tips:
+  - Relationships link both ways automatically: if Arthur lists "Children:
+    Robert Pendelton", Robert automatically gets Arthur as a parent.
+  - You can add [Name] blocks for ancestors or relatives who have 0 photos in
+    your gallery — they will still appear in the Family Tree to keep branches
+    connected.
+  - Clicking any person in the tree jumps to "Focus Branch" with a side bio
+    panel showing their full dates, bio, and clickable relatives.
+
+
+3. Adding Video File Descriptions & DVD Chapters (Videos.txt)
+------------------------------------------------------------------------------
+Add titles, dates, descriptions, tags, or DVD chapter groupings to your videos
+without modifying the original MP4 files.
+
+Where to put it:
+  Create Videos.txt inside [Gallery Data]\Videos.txt (or alongside your
+  videos / in the drive root before setup).
+
+Format for a regular video clip:
+  [vacation_1998.mp4]
+  Title: Lake Michigan Trip
+  Date: 1998-07-14
+  Description: Boating, campfire, and sunset on the pier.
+  Tags: Vacation, Lake
+
+Format for DVD chapters (unlocks the "DVDs" view in the Videos tab):
+  [1-1 (1987).mp4]
+  DVD: Disc 1
+  Chapter: 1
+  Date: 1987-12
+  Description: Christmas morning at Grandma's house.
+  People: Brady King, Clara King, Erin Galbier
+
+Optional fields:
+  - DVD:          Disc name (e.g. Disc 1) — groups chapters by disc
+  - Chapter:      Chapter number or label (e.g. 1 or 2a)
+  - Title:        Display title (if omitted, Description is used)
+  - Year: / Date: Year (1988) or YYYY-MM / YYYY-MM-DD
+  - Description:  Notes or summary shown on video cards and in the player
+  - People:       Comma-separated list of people in the video
+  - Tags:         Comma-separated list of keyword tags
+  - Thumb:        Optional custom thumbnail path or timestamp
+
+
+4. Tagging People in Video Files
+------------------------------------------------------------------------------
+There are two ways to tag people in your videos:
+
+  Option A — Using Videos.txt (Easiest, leaves original videos untouched):
+    Add a "People:" line under the video's [filename.mp4] block:
+      [1-2 (1988).mp4]
+      People: Brady King, Clara King, Susan Walker
+
+  Option B — Embedded inside the MP4 file metadata:
+    If you tag MP4 files using tools like Mp3tag, Windows Properties, or the
+    embed_mp4_metadata.py helper, build_gallery reads embedded people/artist
+    tags (artist, album_artist, comment, description) via ffprobe during
+    indexing. Values in Videos.txt override or supplement embedded metadata.
+
+
+5. Custom Person Portraits (Custom Avatars)
+------------------------------------------------------------------------------
+  - In-App Cropper: On the People tab, click "Change Photo" on any person,
+    pick a photo, frame their face with the square cropper, and click
+    "Download" to save {PersonName}.jpg.
+  - Permanent Override: Drop any {PersonName}.jpg (or .png) into
+    [Gallery Data]\Custom Avatars\ and re-run Update Gallery.bat to bake that
+    portrait into the drive for all devices.

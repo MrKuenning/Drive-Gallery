@@ -7,6 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.8] - 2026-12-06
+
+### Added
+* **Optional People Bios & Lifespans (`People.txt`):**
+  * `build_gallery.py` now parses an optional `People.txt` in `[Gallery Data]` (or auto-moves one from the drive root during setup) supporting `[Person Name]` blocks with `Born`, `Died`, and `Note` (`Bio` / `Description`).
+  * People cards display subtle birth/death years (4-digit year on thumbnails, full dates in bio panels) and an `ℹ` info button, while filtering the Timeline to a single person shows a subtle bio banner at the top.
+* **Interactive Family Tree (`👥 Grid | 🌳 Family Tree`):**
+  * When relationship fields (`Spouse`, `Parents` / `Mother` / `Father`, `Children`) are present in `People.txt`, the People tab unlocks a generational Family Tree with bidirectional relationship normalization and support for 0-photo ancestors.
+  * Features **parent-aligned subtree layout**, staggered color-coded SVG family buses, **Auto-Fit** (`⊡ Fit`) + zoom controls (`−` / `100%` / `+`), drag-to-pan, and a **Focus Branch** mode with a sticky side bio & family panel and `← Back to Full Tree` button.
+  * Clicking **More Info & Tree** on a person's timeline banner (or **Family Tree** in their bio modal) jumps straight to their **Focus Branch**.
+* **DVD & Video Register (`Videos.txt`) & `📀 DVDs` View:**
+  * Added support for `Videos.txt` (`[filename.mp4]` blocks with `DVD`, `Chapter`, `Date`, `Title`, `Description`, `People`, `Tags`, `Thumb`), unlocking a **📀 DVDs** mode in the Videos tab alongside **Timeline**, **Grid**, and **Detail** (all keeping the left timeline rail visible).
+* **People Last-Name Alphabet Rail:**
+  * When sorting People by **Last Name**, a quick-jump `A–Z` alphabet rail appears on the left edge of the screen.
+* **`embed_mp4_metadata.py` Smart Skip Option:**
+  * Added an option in `embed_mp4_metadata.py` to check and skip MP4 files whose embedded metadata already matches, reducing unnecessary re-tagging.
+
+### Changed & Improved
+* **Expanded `Make Your Own Drive Gallery Instructions.txt` & `build_gallery.exe`:**
+  * Added step-by-step documentation for all advanced features (`People.txt` bios, Family Tree relationships, `Videos.txt` descriptions/DVD chapters, video people tagging, and custom avatars) both in the standalone instructions file and embedded inside `build_gallery.exe`.
+
+---
+
+## [1.7] - 2026-11-23
+
+### Added
+* **Multi-Person Filtering ("Two-Person Tagging"):**
+  * Selecting people in the right filter sidebar now toggles multiple selections (`activePeople`), filtering the gallery to photos and videos where **all** selected people appear together, with individual removable chips in the filter bar.
+* **Lightbox Print Button (`🖨` / `P`):**
+  * Added a print button to the top lightbox controls (and `P` keyboard shortcut) that opens the full-resolution photo in a clean, print-ready window.
+* **Camera & Exposure EXIF Metadata:**
+  * `build_gallery.py` now extracts optional camera model, focal length, aperture (`f/`), shutter speed, and ISO from EXIF (via `pyexiv2` or Pillow fallback) and displays them alongside resolution and file size in the lightbox footer.
+* **3-Level Lightbox Details Toggle (`Full` | `Simple` | `Hide`):**
+  * Replaced the single collapse button with a persistent **Full | Simple | Hide** segmented toggle (also cycled via `ℹ` / `I`):
+    * **Full:** Date, folder, `# of #`, resolution, file size, camera details, AI Edit/comment, people, and tags.
+    * **Simple:** Date, folder, `# of #`, and people.
+    * **Hide:** Collapses the footer and keeps a floating `# of # • ▲ Show Details` pill in the bottom-right corner.
+
+### Changed & Improved
+* **First-Run Setup & Self-Cleanup:**
+  * Improved the standalone GUI builder / launcher (`Create Gallery.exe` / `.pyw`) self-deletion flow after first-run initialization and widened the `Make Your Own Drive Gallery Instructions.txt` layout.
+
+---
+
 ## [1.6] - 2026-11-19
 
 ### Added
