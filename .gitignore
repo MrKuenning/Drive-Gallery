@@ -8,9 +8,9 @@ DRIVE_ROOT/\[Gallery Data\]/thumbs/*
 DRIVE_ROOT/\[Gallery Data\]/avatars/*
 DRIVE_ROOT/Test Media
 DRIVE_ROOT/\[Gallery Data\]/gallery_data.js
-DRIVE_ROOT/people.txt
-DRIVE_ROOT/People.csv
-DRIVE_ROOT/videos.txt
+DRIVE_ROOT/\[Gallery Data\]/people.txt
+DRIVE_ROOT/\[Gallery Data\]/People.csv
+DRIVE_ROOT/\[Gallery Data\]/videos.txt
 Releases
 Releases2
 
