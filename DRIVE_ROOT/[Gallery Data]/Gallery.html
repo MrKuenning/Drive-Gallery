@@ -2253,7 +2253,7 @@
       inset: 0;
       background: rgba(0,0,0,0.78);
       backdrop-filter: blur(4px);
-      z-index: 1200;
+      z-index: 3000;
       display: none;
       align-items: center;
       justify-content: center;
@@ -4508,6 +4508,7 @@ function getSiblings(name) {
 
 function jumpToFamilyTreeFocus(name) {
   closePersonBioModal();
+  if (typeof closeLightbox === 'function') closeLightbox();
   ftFocusPerson = name;
   ftSelectedPerson = name;
   ftBranchOnly = true;
@@ -4601,6 +4602,7 @@ function openPersonBio(e, name) {
   photosBtn.style.display = p.count > 0 ? 'inline-flex' : 'none';
   photosBtn.onclick = () => {
     closePersonBioModal();
+    if (typeof closeLightbox === 'function') closeLightbox();
     activePeople = [p.name];
     switchNavTab('timeline');
   };
@@ -5935,10 +5937,21 @@ function openLightbox(item, startTime = 0) {
       chip.textContent = p;
       chip.addEventListener('mouseenter', () => setLightboxPersonHighlight(p, true));
       chip.addEventListener('mouseleave', () => setLightboxPersonHighlight(p, false));
-      chip.onclick = () => {
-        closeLightbox();
-        activePeople = [p];
-        switchNavTab('timeline');
+      chip.onclick = (e) => {
+        const rec = getPersonRecord(p);
+        const hasBioOrTree = rec && (
+          hasPersonBio(rec) ||
+          (rec.spouses && rec.spouses.length) ||
+          (rec.parents && rec.parents.length) ||
+          (rec.children && rec.children.length)
+        );
+        if (hasBioOrTree) {
+          openPersonBio(e, p);
+        } else {
+          closeLightbox();
+          activePeople = [p];
+          switchNavTab('timeline');
+        }
       };
       peopleChips.appendChild(chip);
     });
