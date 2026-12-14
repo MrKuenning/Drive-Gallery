@@ -1,5 +1,6 @@
+# Drive Gallery v1.8.2
 # ==============================================================================
-# People_Example.txt — Example People Bios & Family Tree File
+# Example People.txt — Example People Bios & Family Tree File
 # ==============================================================================
 # Rename or copy this file to People.txt inside [Gallery Data]\People.txt
 # (or place it in the drive root before running build_gallery.exe).

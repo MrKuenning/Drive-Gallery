@@ -1,0 +1,13 @@
+# Drive Gallery v1.8.2
+# ==============================================================================
+# Example Gallery.txt — Custom Title & Folder Exclusions
+# ==============================================================================
+# Rename this file to Gallery.txt (in [Gallery Data] or the drive root) to use it.
+#
+# Title:   Custom name shown in the browser tab and logo tooltip.
+# Exclude: Comma-separated folder names, relative paths, or filenames to skip
+#          during the gallery build (case-insensitive). Multiple Exclude: lines
+#          are also supported.
+
+Title: Smith Family Photo & Video Archive
+Exclude: Private, Temp/raw_exports, scratch_test.jpg

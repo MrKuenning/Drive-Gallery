@@ -1,3 +1,4 @@
+# Drive Gallery v1.8.2
 Custom People Avatars:
 ---------------------
 To lock in a custom portrait for any person permanently on the drive:

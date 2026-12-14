@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.8.2] - 2026-12-14
+
+### Added
+* **Chunked WebP Thumbnail & Chapter Packs (`pack_*.js` & `chpack_*.js`):**
+  * Packed both main thumbnails (`35` items per `pack_*.js`) and video chapter previews (`60` chapters per `chpack_*.js`) into WebP `.js` chunks with `IntersectionObserver` lazy loading and LRU eviction, eliminating thousands of loose `.jpg` files in `thumbs/`.
+* **Random Sort Order (`🎲 Random`):**
+  * Added a **Random** sort option next to Newest and Oldest for exploring media; clicking again reshuffles.
+* **Search Autocomplete Dropdown:**
+  * Typing in the top search bar now shows matching People and Tags with item counts; clicking a suggestion jumps to Timeline with that filter applied.
+* **Custom Gallery Title (`Gallery.txt`):**
+  * Added support for `Gallery.txt` (`Title: ...`) in `[Gallery Data]` or the drive root to customize the browser tab title.
+* **Tags Page Toggles:**
+  * Added **🎨 Colors** (deterministic pastel tag colors), **🔠 ALL CAPS**, and **📏 Scale by Amount** toggles on the Tags page.
+* **People & Tree Filter Box:**
+  * Added a centered filter/highlight search box (with active highlight and `✕` clear button) to both the People Grid and Family Tree views.
+* **Lightbox Mouse Wheel Mode Toggle (`🔍` / `⇅`):**
+  * Added a persistent toggle in the lightbox topbar to switch mouse wheel scrolling between zooming and browsing next/previous images.
+* **"Where to Find This File" Modal (`📁`):**
+  * Replaced "Open Containing Folder" and "Open Original File" with a clean modal showing the folder path from `Gallery Root` and exact filename.
+* **`build_gallery.py` Metadata Detection:**
+  * Setup/update summary card now detects and displays `People.txt` and `Videos.txt` when present.
+
+### Changed & Improved
+* **Responsive Top Toolbar:**
+  * Added a hover vertical **⤢ Size** slider, a **⚙ Sorting ▾** dropdown for narrow screens, `Square`/`Mosaic` icons with labels at full width, and progressive hiding of count badges on very narrow displays.
+  * Automatically hides **Videos**, **People**, and **Tags** tabs (and **Filters** button) when no matching items exist.
+* **Large Gallery Performance & Timeline Rail:**
+  * Added progressive section/chunk rendering for galleries over 250 items and hidden date tags (`data-tl-*`) so the Timeline Rail works under **Year**, **Day**, **Month**, and **None** groupings.
+* **Family Tree Layout & Controls:**
+  * Updated generation assignment so spouses and siblings always share a row and in-laws align above their children.
+  * Moved **Grid / Family Tree** and **All People / In Photos** toggles into the top toolbar, pinned `.ft-toolbar` to the top, and moved **← Back to Tree** inside the top-left corner of the tree canvas.
+* **Lightbox Polish:**
+  * Updated Print (`@page { margin: 0; }`) to suppress browser headers/footers, grouped topbar icons, and removed the purple circle behind the `✨` AI Edit badge.
+
+---
+
 ## [1.8] - 2026-12-06
 
 ### Added

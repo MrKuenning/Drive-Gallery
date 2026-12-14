@@ -1,5 +1,5 @@
 ==============================================================================
-  How to Make Your Own Drive Photo & Video Gallery
+  How to Make Your Own Drive Photo & Video Gallery (Drive Gallery v1.8.2)
 ==============================================================================
 
 It couldn't be easier — just copy ONE file to your drive and run it.
@@ -11,6 +11,7 @@ It couldn't be easier — just copy ONE file to your drive and run it.
 
 Place build_gallery.exe in the root of the drive you want to make the gallery
 for and run it. It will prompt you for any info it needs.
+GitHub Repository: https://github.com/MrKuenning/Drive-Gallery
 
 
 ==============================================================================
@@ -82,6 +83,20 @@ A: 1. It opens a setup window showing the media folders and total
    5. When finished, it saves a copy of itself in [Gallery Data] for future
       updates and automatically removes itself from the root.
 
+Q: Why don't I see People, Tags, Videos, or the Family Tree?
+
+A: The gallery automatically stays clean by only showing tabs and features
+   that have data:
+   - Why don't I see People? The People tab and Filters only appear when at
+     least one photo or video has face/person tags (or People.txt entries).
+   - Why don't I see Tags? The Tags tab only appears when at least one photo
+     or video has keyword/subject tags.
+   - Why don't I see Videos? The Videos tab only appears when video files
+     are present in your gallery.
+   - Why don't I see the Family Tree? The Family Tree toggle only unlocks
+     once People.txt includes relationship lines (Spouse:, Parents:, or
+     Children:).
+
 
 ==============================================================================
   Advanced Features
@@ -92,16 +107,22 @@ files, the gallery simply hides those features and stays clean and simple.
 After adding or editing any of these files, run Update Gallery.bat (or
 build_gallery.exe / build_gallery.py) to refresh your gallery.
 
+Ready-to-edit examples for every optional file are included in:
+  [Gallery Data]\Example Files\
+    - Example People.txt
+    - Example Videos.txt
+    - Example Gallery.txt
+
 
 1. Adding People Descriptions (People.txt)
 ------------------------------------------------------------------------------
-Add birth/death dates and short bios for people (helpful for older family
-photos where relatives may need context).
-
-Where to put it:
-  Create a plain text file named People.txt inside [Gallery Data]\People.txt
-  (or place it in the drive root before first-run setup and it will be moved
-  into [Gallery Data] automatically).
+Why use it: Preserve birth/death dates, maiden names, and short bios so
+family members have context for older photos.
+How to build it: Create a plain text file named People.txt inside
+[Gallery Data]\People.txt (or copy Example Files\Example People.txt and
+edit it). Place one [Person Name] block per person using Born:, Died:, and
+Note: lines. You can also put it in the drive root before first-run setup
+and it will be moved into [Gallery Data] automatically.
 
 Format:
   [Person Name]
@@ -154,12 +175,11 @@ Tips:
 
 3. Adding Video File Descriptions & DVD Chapters (Videos.txt)
 ------------------------------------------------------------------------------
-Add titles, dates, descriptions, tags, or DVD chapter groupings to your videos
-without modifying the original MP4 files.
-
-Where to put it:
-  Create Videos.txt inside [Gallery Data]\Videos.txt (or alongside your
-  videos / in the drive root before setup).
+Why use it: Add titles, dates, descriptions, people, tags, or DVD chapter
+groupings to videos without modifying the original MP4 files.
+How to build it: Copy Example Files\Example Videos.txt to
+[Gallery Data]\Videos.txt (or alongside your videos / in the drive root
+before setup) and add one [filename.mp4] block per video.
 
 Format for a regular video clip:
   [vacation_1998.mp4]
@@ -205,9 +225,16 @@ There are two ways to tag people in your videos:
 
 5. Custom Person Portraits (Custom Avatars)
 ------------------------------------------------------------------------------
-  - In-App Cropper: On the People tab, click "Change Photo" on any person,
-    pick a photo, frame their face with the square cropper, and click
-    "Download" to save {PersonName}.jpg.
   - Permanent Override: Drop any {PersonName}.jpg (or .png) into
     [Gallery Data]\Custom Avatars\ and re-run Update Gallery.bat to bake that
     portrait into the drive for all devices.
+
+
+6. Custom Title & Folder Exclusions (Gallery.txt)
+------------------------------------------------------------------------------
+Why use it: Give the browser tab a custom gallery title and skip any folders
+or files you don't want indexed (such as raw backups or disc image folders).
+How to build it: Copy Example Files\Example Gallery.txt to
+[Gallery Data]\Gallery.txt (or place it in the drive root):
+    Title: Smith Family Photo & Video Archive
+    Exclude: Private, Test Media/Original Camcorder DVD Disc Images

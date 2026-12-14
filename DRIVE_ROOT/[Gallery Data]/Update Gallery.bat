@@ -1,4 +1,5 @@
 @echo off
+rem Drive Gallery v1.8.2
 cd /d "%~dp0"
 if exist "build_gallery.exe" (
     start "" "build_gallery.exe"

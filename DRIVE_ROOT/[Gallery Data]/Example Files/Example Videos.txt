@@ -1,5 +1,6 @@
+# Drive Gallery v1.8.2
 # ==============================================================================
-# Videos_example.txt — Example Video Descriptions, People Tags & DVD Chapters
+# Example Videos.txt — Example Video Descriptions, People Tags & DVD Chapters
 # ==============================================================================
 # Rename or copy this file to Videos.txt inside [Gallery Data]\Videos.txt
 # (or alongside your video files).
