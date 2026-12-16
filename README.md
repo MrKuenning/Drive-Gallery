@@ -6,7 +6,7 @@
 
 A standalone, portable photo and home video gallery designed for thumbdrives and external media drives. Works instantly on Windows, macOS, and Linux with **zero installation** and **100% offline privacy**.
 
-![Version](https://img.shields.io/badge/version-1.8-blue.svg)
+![Version](https://img.shields.io/badge/version-1.8.2-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![Pillow](https://img.shields.io/badge/Imaging-Pillow-green)
 ![pyexiv2](https://img.shields.io/badge/Metadata-pyexiv2-orange)
@@ -22,6 +22,12 @@ A standalone, portable photo and home video gallery designed for thumbdrives and
 2. **Open anytime:** Double-click **`Open Photo Gallery.html`** in the drive root (works on Windows, macOS, and Linux in any browser).
 
 *Added or moved photos later? Just run **`[Gallery Data]/Update Gallery.bat`** to refresh the gallery — no internet connection, web server, or installation required!*
+
+<p align="center">
+  <img width="820" alt="Drive Photo & Video Gallery — Timeline View" src="https://github.com/user-attachments/assets/a1be805d-17db-442e-aff9-bc7ba6894710" />
+  <br>
+  <em>Standalone offline gallery running directly in the browser with zero setup.</em>
+</p>
 
 ---
 
@@ -52,10 +58,28 @@ A standalone, portable photo and home video gallery designed for thumbdrives and
   * **Instant Download / Permanent Storage:** Click **💾 Download** in the cropper to save `{PersonName}.jpg` and drop it directly into `[Gallery Data]/Custom Avatars/` to bake it permanently into the thumbdrive across all devices. You can also upload any external photo via **📁 Upload Custom**.
   * **Permanent Drive Overrides:** Any image placed in `[Gallery Data]/Custom Avatars/{PersonName}.jpg` (or `.png`) takes immediate priority during indexing.
 
+<p align="center">
+  <img width="780" alt="People Portraits Grid View" src="https://github.com/user-attachments/assets/aa5b5b21-497a-485d-9039-862de3b2a3c5" />
+  <br>
+  <em>People Grid view with automatically cropped face avatars and photo counts.</em>
+</p>
+
+<p align="center">
+  <img width="780" alt="Interactive Family Tree View" src="https://github.com/user-attachments/assets/46af959a-d509-4c43-803a-52dea0f82e61" />
+  <br>
+  <em>Interactive generational Family Tree powered by <code>People.txt</code>.</em>
+</p>
+
 ### 5. 🏷️ Keyword Tags
-* **Interactive Tag Cloud:** Visual keyword cloud weighted by frequency.
+* **Interactive Tag Cloud:** Visual keyword cloud weighted by frequency, with toggles for pastel colors, text casing, and size scaling.
 * **Sort Options:** Sort keywords **📊 By Amount** or **🔤 By Name**.
 * Click any tag to instantly filter the timeline or folder view.
+
+<p align="center">
+  <img width="780" alt="Keyword Tags Cloud View" src="https://github.com/user-attachments/assets/b6224c10-04f5-4f48-bec1-1ae201a40aa2" />
+  <br>
+  <em>Keyword Tags cloud with pastel colors and frequency scaling.</em>
+</p>
 
 ---
 
@@ -119,13 +143,19 @@ It takes **one file and one click** to turn any thumbdrive or media folder into 
    * Explains that it will create a safe photo gallery in `[Gallery Data]` to easily view your media.
    * Confirms that it will **not touch or modify your media files**.
    * Shows the detected media folders on the drive.
-4. Hit **Enter** (or type `y`). It automatically:
+4. Click **Create Gallery** (or press **Enter**). It automatically:
    * Creates the `[Gallery Data]/` structure.
    * Extracts `Gallery.html` into `[Gallery Data]/` and creates a clean `Open Photo Gallery.html` launcher in the drive root.
    * Unpacks `[Gallery Data]/assets/icon.png` and generates `[Gallery Data]/assets/drive_icon.ico`.
    * **Installs BOTH** `[Gallery Data]/build_gallery.exe` and `[Gallery Data]/build_gallery.py` inside `[Gallery Data]/`.
    * Indexes all photos and videos on the drive and launches the gallery in your browser!
-   * *Once setup completes, it will let you know it is safe to delete `Create.Gallery.exe` from the drive root.*
+   * *Once setup completes, it automatically cleans up the setup executable from the drive root.*
+
+| 1. Drop `build_gallery.exe` on Drive | 2. Detect Media Folders |
+| :---: | :---: |
+| <img width="420" alt="Drive root before building gallery" src="https://github.com/user-attachments/assets/ca4f56c3-f9c3-4e07-95eb-514e8315d81d" /> | <img width="420" alt="Create Gallery Wizard detecting folders" src="https://github.com/user-attachments/assets/8a7222b8-24f1-4560-85d1-5db7dd284a91" /> |
+| **3. Indexing Photos & Metadata** | **4. Setup Complete Summary** |
+| <img width="420" alt="Wizard indexing photos" src="https://github.com/user-attachments/assets/3e2d6b83-9caf-4c09-bac7-882cd700fa82" /> | <img width="420" alt="Completed wizard summary" src="https://github.com/user-attachments/assets/ac0f3643-9eee-44ff-9f7c-9a14c66d2e98" /> |
 
 ### Option B: `Create.Gallery.py` (Cross-Platform Python — Windows / macOS / Linux)
 1. Download **`Create.Gallery.py`** from **[GitHub Releases](../../releases)** (or copy `DRIVE_ROOT/[Gallery Data]/build_gallery.py`) to the root of your drive.

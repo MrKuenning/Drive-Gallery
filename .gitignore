@@ -64,5 +64,5 @@ lora_manager.db
 *.njsproj
 *.sln
 *.sw?
-Concept.txt
+Concept.md
 Fork_Prompt.txt

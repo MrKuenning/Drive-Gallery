@@ -1827,23 +1827,26 @@
     }
 
     .lb-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      transition: background 0.15s, transform 0.15s;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
     .lb-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-      transform: scale(1.05);
+      background: rgba(30, 41, 59, 0.95);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #fff;
     }
 
     /* Lightbox Body (Maximizing visible area) */
@@ -2514,7 +2517,8 @@
     }
 
     .lb-btn.active {
-      background: var(--primary);
+      background: #2563eb;
+      border-color: #3b82f6;
       color: #fff;
     }
 
@@ -3589,8 +3593,8 @@
           onchange="setTimelineGroupBy(this.value)" style="padding:4px 8px; font-size:0.78rem;">
           <option value="none">Group: None</option>
           <option value="day">Group: Day</option>
-          <option value="month" selected>Group: Month</option>
-          <option value="year">Group: Year</option>
+          <option value="month">Group: Month</option>
+          <option value="year" selected>Group: Year</option>
         </select>
 
         <!-- Compact Sorting Dropdown (shown on narrow screens) -->
@@ -3617,8 +3621,8 @@
               <select id="ddTimelineGroupSelect" class="ft-select" style="width:100%; padding:5px 8px; font-size:0.8rem;" onchange="setTimelineGroupBy(this.value)">
                 <option value="none">None</option>
                 <option value="day">Day</option>
-                <option value="month" selected>Month</option>
-                <option value="year">Year</option>
+                <option value="month">Month</option>
+                <option value="year" selected>Year</option>
               </select>
             </div>
           </div>
@@ -3742,18 +3746,32 @@
       <div class="lb-controls">
         <span id="lbZoomBadge" class="lb-zoom-badge">100%</span>
         <button class="lb-btn" id="lbResetZoomBtn" title="Reset Zoom" style="display: none;"
-          onclick="resetZoom()">⟲</button>
-        <button class="lb-btn" id="lbWheelModeBtn" title="Mouse wheel: Zoom (click to switch to Scroll images)"
-          onclick="toggleLbWheelMode()">🔍</button>
-        <button class="lb-btn" id="lbPrintBtn" title="Print Photo (P)" onclick="printCurrentMedia()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
-        <button class="lb-btn" title="Where to find this file" onclick="openContainingFolder()">📁</button>
-        <span style="width:1px; height:18px; background:rgba(255,255,255,0.18); margin:0 2px;"></span>
+          onclick="resetZoom()">Reset Zoom</button>
+        <div style="display:inline-flex; align-items:center; gap:7px; padding-right:8px; border-right:1px solid rgba(255,255,255,0.14); margin-right:2px;" title="Mouse Wheel Scroll Action">
+          <span style="font-size:0.76rem; color:#94a3b8; font-weight:600; white-space:nowrap;">Scroll:</span>
+          <div class="toggle-group" id="lbWheelModeSeg" style="background:rgba(15,23,42,0.78); border-color:rgba(255,255,255,0.14);">
+            <button type="button" class="toggle-opt active" data-wheel="zoom" onclick="setLbWheelMode('zoom')" style="padding:4px 9px; font-size:0.76rem;">Zoom</button>
+            <button type="button" class="toggle-opt" data-wheel="browse" onclick="setLbWheelMode('browse')" style="padding:4px 9px; font-size:0.76rem;">Next / Prev</button>
+          </div>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:5px; padding-right:8px; border-right:1px solid rgba(255,255,255,0.14); margin-right:2px;" title="Slideshow Autoplay">
+          <button class="lb-btn" id="lbSlideshowBtn" title="Play / Pause Slideshow" onclick="toggleSlideshow()">▶ Slideshow</button>
+          <select id="lbSlideshowSpeed" class="ft-select" title="Slideshow interval" onchange="setSlideshowSpeed(this.value)" style="height:30px; padding:0 6px; font-size:0.76rem; background:rgba(15,23,42,0.78); border-color:rgba(255,255,255,0.14); color:#e2e8f0;">
+            <option value="3">3s</option>
+            <option value="5" selected>5s</option>
+            <option value="8">8s</option>
+            <option value="12">12s</option>
+          </select>
+        </div>
+        <button class="lb-btn" id="lbPrintBtn" title="Print Photo (P)" onclick="printCurrentMedia()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+        <button class="lb-btn" title="Where to find this file" onclick="openContainingFolder()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Find File</span></button>
+        <span style="width:1px; height:18px; background:rgba(255,255,255,0.14); margin:0 2px;"></span>
         <button class="lb-btn active" id="lbInfoBtn" title="Cycle Details: Full / Simple / Hide (I)"
-          onclick="toggleDetails(event)">ℹ</button>
-        <span style="width:1px; height:18px; background:rgba(255,255,255,0.18); margin:0 2px;"></span>
+          onclick="toggleDetails(event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Details</span></button>
+        <span style="width:1px; height:18px; background:rgba(255,255,255,0.14); margin:0 2px;"></span>
         <button class="lb-btn" id="lbFullscreenBtn" title="Toggle Fullscreen (F)"
-          onclick="toggleFullscreen(event)">⛶</button>
-        <button class="lb-btn" title="Close (Esc)" onclick="closeLightbox()">&times;</button>
+          onclick="toggleFullscreen(event)" style="padding:0 8px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+        <button class="lb-btn" title="Close (Esc)" onclick="closeLightbox()" style="padding:0 9px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
 
@@ -4021,7 +4039,7 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
 
     // View settings
     let cropMode = localStorage.getItem("gallery_crop_mode") || "mosaic";
-    let timelineGroupBy = localStorage.getItem("gallery_group_by") || "month"; // 'mosaic' or 'square'
+    let timelineGroupBy = localStorage.getItem("gallery_group_by") || "year";
     if (cropMode === "full") cropMode = "mosaic";
     let cardSize = parseInt(localStorage.getItem("gallery_card_size") || "220", 10);
     let peopleSort = localStorage.getItem("gallery_people_sort") || "amount"; // 'amount', 'first', or 'last'
@@ -4733,6 +4751,8 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
     // --- Top Navigation Tabs ---
     function switchNavTab(tab) {
       currentNavTab = tab;
+      const vp = document.getElementById('mainViewport');
+      if (vp) vp.scrollTop = 0;
       document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
       const activeBtn = document.getElementById('navTab' + tab.charAt(0).toUpperCase() + tab.slice(1));
       if (activeBtn) activeBtn.classList.add('active');
@@ -4919,7 +4939,8 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
             el.style.borderColor = st.border;
             el.style.color = st.color;
           }
-          if (tagAllCaps) el.style.textTransform = 'uppercase';
+          if (tagCaseMode === 'upper') el.style.textTransform = 'uppercase';
+      else if (tagCaseMode === 'title') el.style.textTransform = 'capitalize';
           el.innerHTML = `${escapeHtml(t.name)} <span>(${t.count})</span>`;
           el.onclick = () => {
             activeTag = (activeTag === t.name) ? null : t.name;
@@ -5391,24 +5412,9 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
 
       const treeData = buildFolderTreeData(RAW_DATA.folders, RAW_DATA.items);
 
-      // Default state: Expand first-level folders so their immediate contents are visible
+      // Default state: Contract all folders
       if (expandedFolderPaths === null) {
         expandedFolderPaths = new Set();
-        const topKeys = Object.keys(treeData.children);
-
-        if (topKeys.length === 1) {
-          // If there is only 1 top-level wrapper folder, expand it and its direct children
-          const singleRoot = treeData.children[topKeys[0]];
-          if (singleRoot.path) expandedFolderPaths.add(singleRoot.path);
-          for (const child of Object.values(singleRoot.children)) {
-            if (child.path) expandedFolderPaths.add(child.path);
-          }
-        } else {
-          // Multi-folder drive: expand all first-level folders
-          for (const child of Object.values(treeData.children)) {
-            if (child.path) expandedFolderPaths.add(child.path);
-          }
-        }
       }
 
       // Root option (Entire drive)
@@ -6171,7 +6177,7 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
     }
 
     // --- 3. Full Page View: People & Family Tree ---
-    let peopleViewMode = 'grid'; // 'grid' | 'tree'
+    let peopleViewMode = 'tree'; // 'grid' | 'tree'
     let peopleGridFilter = 'photos'; // 'all' | 'photos'
     let peopleFilterQuery = '';
     let ftFocusPerson = null;
@@ -6479,6 +6485,8 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
 
     function setPeopleViewMode(mode) {
       peopleViewMode = mode;
+      const vp = document.getElementById('mainViewport');
+      if (vp) vp.scrollTop = 0;
       if (currentNavTab === 'people') renderPeopleFullPage();
     }
 
@@ -7556,7 +7564,7 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
     }
 
     let tagPastelColors = localStorage.getItem('gallery_tag_pastel') !== '0';
-    let tagAllCaps = localStorage.getItem('gallery_tag_caps') === '1';
+    let tagCaseMode = localStorage.getItem('gallery_tag_case') || (localStorage.getItem('gallery_tag_caps') === '1' ? 'upper' : 'title');
     let tagScaleByAmount = localStorage.getItem('gallery_tag_scale') !== '0';
 
     function toggleTagPastelColors() {
@@ -7566,9 +7574,9 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
       if (rightFilterOpen) renderRightFilterPanel();
     }
 
-    function toggleTagAllCaps() {
-      tagAllCaps = !tagAllCaps;
-      try { localStorage.setItem('gallery_tag_caps', tagAllCaps ? '1' : '0'); } catch (e) { }
+    function setTagCaseMode(mode) {
+      tagCaseMode = mode || 'original';
+      try { localStorage.setItem('gallery_tag_case', tagCaseMode); } catch (e) { }
       if (currentNavTab === 'tags') renderTagsFullPage();
       if (rightFilterOpen) renderRightFilterPanel();
     }
@@ -7598,8 +7606,10 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
           <div class="toggle-group" title="Toggle Pastel Colors">
             <button class="toggle-opt ${tagPastelColors ? 'active' : ''}" onclick="toggleTagPastelColors()">🎨 Colors</button>
           </div>
-          <div class="toggle-group" title="Toggle All Caps">
-            <button class="toggle-opt ${tagAllCaps ? 'active' : ''}" onclick="toggleTagAllCaps()">🔠 ALL CAPS</button>
+          <div class="toggle-group" title="Tag Text Case">
+            <button class="toggle-opt ${tagCaseMode === 'original' ? 'active' : ''}" onclick="setTagCaseMode('original')">Original</button>
+            <button class="toggle-opt ${tagCaseMode === 'title' ? 'active' : ''}" onclick="setTagCaseMode('title')">Aa Capitalized</button>
+            <button class="toggle-opt ${tagCaseMode === 'upper' ? 'active' : ''}" onclick="setTagCaseMode('upper')">ALL CAPS</button>
           </div>
           <div class="toggle-group" title="Scale tag size by item count">
             <button class="toggle-opt ${tagScaleByAmount ? 'active' : ''}" onclick="toggleTagScaleByAmount()">📏 Scale by Amount</button>
@@ -7647,7 +7657,8 @@ Exclude: Private, Test Media/Original Camcorder DVD Disc Images, scratch.jpg</di
           pill.style.borderColor = `hsla(${hue}, 65%, 68%, 0.34)`;
           pill.style.color = `hsl(${hue}, 75%, 82%)`;
         }
-        if (tagAllCaps) pill.style.textTransform = 'uppercase';
+        if (tagCaseMode === 'upper') pill.style.textTransform = 'uppercase';
+        else if (tagCaseMode === 'title') pill.style.textTransform = 'capitalize';
 
         const weight = maxCount === minCount ? 0.5 : (t.count - minCount) / (maxCount - minCount);
         const size = tagScaleByAmount ? (0.85 + weight * 0.75) : 1.0;
@@ -8203,9 +8214,56 @@ function handleSearch(val) {
       applyDetailsLevel();
       lb.style.display = 'flex';
       lb.focus();
+      _scheduleSlideshow();
+    }
+
+    let slideshowActive = false;
+    let _slideshowTimer = null;
+    let slideshowSec = parseInt(localStorage.getItem('gallery_slideshow_sec') || '5', 10) || 5;
+
+    function _updateSlideshowUI() {
+      const btn = document.getElementById('lbSlideshowBtn');
+      if (btn) {
+        btn.classList.toggle('active', slideshowActive);
+        btn.textContent = slideshowActive ? '⏸ Pause' : '▶ Slideshow';
+      }
+      const sel = document.getElementById('lbSlideshowSpeed');
+      if (sel) sel.value = String(slideshowSec);
+    }
+
+    function _clearSlideshowTimer() {
+      if (_slideshowTimer) { clearTimeout(_slideshowTimer); _slideshowTimer = null; }
+    }
+
+    function _scheduleSlideshow() {
+      _clearSlideshowTimer();
+      _updateSlideshowUI();
+      if (!slideshowActive || currentLightboxIndex < 0) return;
+      const vid = document.getElementById('lbVideo');
+      if (vid) {
+        vid.onended = () => { if (slideshowActive) navigateLightbox(1); };
+      } else {
+        _slideshowTimer = setTimeout(() => {
+          if (slideshowActive) navigateLightbox(1);
+        }, slideshowSec * 1000);
+      }
+    }
+
+    function toggleSlideshow() {
+      slideshowActive = !slideshowActive;
+      _scheduleSlideshow();
+    }
+
+    function setSlideshowSpeed(sec) {
+      slideshowSec = parseInt(sec, 10) || 5;
+      try { localStorage.setItem('gallery_slideshow_sec', String(slideshowSec)); } catch (e) {}
+      if (slideshowActive) _scheduleSlideshow();
     }
 
     function closeLightbox() {
+      slideshowActive = false;
+      _clearSlideshowTimer();
+      _updateSlideshowUI();
       const lb = document.getElementById('lightbox');
       document.getElementById('lbContent').innerHTML = '';
       lb.style.display = 'none';
@@ -8295,20 +8353,17 @@ function handleSearch(val) {
 
     let lbWheelMode = localStorage.getItem('gallery_lb_wheel_mode') === 'browse' ? 'browse' : 'zoom';
     function applyLbWheelModeUI() {
-      const btn = document.getElementById('lbWheelModeBtn');
-      if (!btn) return;
-      const isBrowse = lbWheelMode === 'browse';
-      btn.textContent = isBrowse ? '⇅' : '🔍';
-      btn.classList.toggle('active', isBrowse);
-      btn.title = isBrowse
-        ? 'Mouse wheel: Scroll images (click to switch to Zoom)'
-        : 'Mouse wheel: Zoom (click to switch to Scroll images)';
+      const seg = document.getElementById('lbWheelModeSeg');
+      if (!seg) return;
+      seg.querySelectorAll('[data-wheel]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.wheel === lbWheelMode);
+      });
     }
-    function toggleLbWheelMode() {
-      lbWheelMode = lbWheelMode === 'browse' ? 'zoom' : 'browse';
+    function setLbWheelMode(mode) {
+      lbWheelMode = (mode === 'browse') ? 'browse' : 'zoom';
       try { localStorage.setItem('gallery_lb_wheel_mode', lbWheelMode); } catch (e) {}
       applyLbWheelModeUI();
-      showToast(lbWheelMode === 'browse' ? 'Mouse wheel: Scroll through images' : 'Mouse wheel: Zoom image', 1800);
+      showToast(lbWheelMode === 'browse' ? 'Mouse wheel: Scroll Next/Prev' : 'Mouse wheel: Zoom image', 1800);
     }
 
     // --- Zoom & Pan Controller ---
