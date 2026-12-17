@@ -16,8 +16,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   * Added a **Random** sort option next to Newest and Oldest for exploring media; clicking again reshuffles.
 * **Search Autocomplete Dropdown:**
   * Typing in the top search bar now shows matching People and Tags with item counts; clicking a suggestion jumps to Timeline with that filter applied.
-* **Custom Gallery Title (`Gallery.txt`):**
-  * Added support for `Gallery.txt` (`Title: ...`) in `[Gallery Data]` or the drive root to customize the browser tab title.
+* **3-Way Tag Case Toggle (`Original | Aa Capitalized | ALL CAPS`):**
+  * Replaced the 2-way caps toggle with a 3-way text case selector on the Tags page and side filter panel (`Aa Capitalized` by default).
+* **Lightbox Slideshow Autoplay (`▶ Slideshow` / `⏸ Pause`):**
+  * Added an autoplay slideshow button and speed selector (`3s | 5s | 8s | 12s`) to the lightbox topbar; photos advance on timer while videos advance on `ended`.
+* **Folder & Subfolder Exclusions (`Gallery.txt` `Exclude:`):**
+  * `Gallery.txt` now supports `Exclude:` lines for folders, subfolder paths (e.g. `Test Media/Original Camcorder DVD Disc Images`), or filenames; the setup GUI lists `Gallery.txt`, `People.txt`, `Videos.txt`, and highlights excluded folders.
+* **`Example Files/` & Version-Stamped Extraction (`v1.8.2`):**
+  * Bundled `Example People.txt`, `Example Videos.txt`, and `Example Gallery.txt` into `[Gallery Data]\Example Files\` and stamped extracted assets with `v1.8.2` so outdated files auto-refresh on update.
+* **Extra Desktop Tools (`Extra Tools/`):**
+  * Added standalone helper scripts `Tool - Family Tree Editor.py` (visual editor for `People.txt`) and `Tool - Custom Avatar Manager.py` (preview, crop, and export custom portraits to `Custom Avatars/`).
+* **Tabbed Gallery Guide (`How to Use | Make Your Own | FAQs | Advanced Features`):**
+  * Reorganized the in-app `?` / `ℹ` help modal into four scannable tabs with dedicated config examples and a link to the GitHub repository.
 * **Tags Page Toggles:**
   * Added **🎨 Colors** (deterministic pastel tag colors), **🔠 ALL CAPS**, and **📏 Scale by Amount** toggles on the Tags page.
 * **People & Tree Filter Box:**
@@ -38,8 +48,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * **Family Tree Layout & Controls:**
   * Updated generation assignment so spouses and siblings always share a row and in-laws align above their children.
   * Moved **Grid / Family Tree** and **All People / In Photos** toggles into the top toolbar, pinned `.ft-toolbar` to the top, and moved **← Back to Tree** inside the top-left corner of the tree canvas.
-* **Lightbox Polish:**
-  * Updated Print (`@page { margin: 0; }`) to suppress browser headers/footers, grouped topbar icons, and removed the purple circle behind the `✨` AI Edit badge.
+* **Updated Defaults & UI Polish:**
+  * Set default timeline grouping to **Year**, default folder tree to **contracted**, default Tags to **Pastel + Scale by Amount + Aa Capitalized**, and default People view to **Family Tree**.
+  * Removed the redundant **Grid** mode from the Videos tab.
+  * Redesigned the lightbox topbar (`Scroll: Zoom | Next / Prev`, `▶ Slideshow`, `Print`, `Find File`, `Details`) with cohesive dark rounded buttons and crisp SVG icons, and reset viewport scroll when switching tabs.
+  * Updated Print (`@page { margin: 0; }`) to suppress browser headers/footers, and removed the purple circle behind the `✨` AI Edit badge.
 
 ---
 

@@ -1,79 +1,52 @@
+<p align="center">
+  🚀 <strong><a href="https://mrkuenning.github.io">Explore more apps &amp; tools in the MrKuenning App Portfolio →</a></strong>
+</p>
+
 # Drive Photo & Video Gallery
 
 <p align="center">
-  <img src="DRIVE_ROOT/%5BGallery%20Data%5D/assets/icon.png" width="160" height="160" alt="Drive Photo & Video Gallery Icon" />
+  <img src="DRIVE_ROOT/%5BGallery%20Data%5D/assets/icon.png" alt="Drive Photo & Video Gallery Logo" width="128" />
 </p>
 
-A standalone, portable photo and home video gallery designed for thumbdrives and external media drives. Works instantly on Windows, macOS, and Linux with **zero installation** and **100% offline privacy**.
+A portable, 100% offline photo and home video gallery that turns any thumbdrive or media folder into a fast, searchable browser experience without modifying your original files.
 
-![Version](https://img.shields.io/badge/version-1.8.2-blue.svg)
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
-![Pillow](https://img.shields.io/badge/Imaging-Pillow-green)
-![pyexiv2](https://img.shields.io/badge/Metadata-pyexiv2-orange)
-![FFmpeg](https://img.shields.io/badge/Video-FFmpeg-red)
-![HTML5](https://img.shields.io/badge/Frontend-HTML5%20%2F%20JS-yellow)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+![Version](https://img.shields.io/badge/Version-1.8.2-blue?style=flat)
+![Language](https://img.shields.io/badge/Runtime-Python%203.8%2B%20%7C%20HTML5%2FJS-blue?style=flat)
+![UI](https://img.shields.io/badge/UI-PyQt6%20%7C%20Vanilla%20JS-purple?style=flat)
+![Engine](https://img.shields.io/badge/Engine-Pillow%20%7C%20pyexiv2%20%7C%20FFmpeg-green?style=flat)
+![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat)
 
 ---
 
-## 🚀 Quick Start (2 Steps — Zero Setup)
-
-1. **Build your gallery:** Download **`Create.Gallery.exe`** (or **`Create.Gallery.py`**) from **[GitHub Releases](../../releases)**, drop it in the root of your thumbdrive/folder, and run it.
-2. **Open anytime:** Double-click **`Open Photo Gallery.html`** in the drive root (works on Windows, macOS, and Linux in any browser).
-
-*Added or moved photos later? Just run **`[Gallery Data]/Update Gallery.bat`** to refresh the gallery — no internet connection, web server, or installation required!*
+## 🖼️ Main Screenshot
 
 <p align="center">
-  <img width="820" alt="Drive Photo & Video Gallery — Timeline View" src="https://github.com/user-attachments/assets/a1be805d-17db-442e-aff9-bc7ba6894710" />
+  <img width="820" alt="Drive Photo & Video Gallery — Main Timeline View" src="https://github.com/user-attachments/assets/a1be805d-17db-442e-aff9-bc7ba6894710" />
   <br>
-  <em>Standalone offline gallery running directly in the browser with zero setup.</em>
+  <em>Standalone offline gallery running directly in any web browser with zero server or setup.</em>
 </p>
 
 ---
 
-## ✨ Features & Navigation
+## ✨ Key Features
 
-### 1. 📅 Interactive Timeline View
-* **Dynamic Decade Rail:** Collapses media into decades (e.g., `1980s`, `2000s`, `2010s`). As you scroll, the rail smoothly expands the active decade into individual years, and the active year into months.
-* **Granular Jumping:** Click any decade, year, or month on the left rail to jump directly to those memories.
-* **Sort Controls:** Easily switch between **⬇ Newest First** and **⬆ Oldest First**.
-
-### 2. 📁 Folder Tree Browser
-* **Hierarchical Navigation:** Visual folder tree showing the organization of the drive.
-* **Quick Expansion:** Use the **⊞ Expand All** and **⊟ Contract All** buttons to inspect or collapse nested folder trees.
-* **Recursive Folder Filtering:** Selecting a folder displays all media inside it and its subfolders.
-
-### 3. 🎬 Dedicated Videos View & DVD Chapters (`Videos.txt`)
-* **4 View Modes (`Timeline | Grid | Detail | DVDs`):** Switch between chronological timeline, grid, detail list, and **📀 DVDs** (when `Videos.txt` defines `DVD:` / `Chapter:` entries), with the left timeline rail always accessible.
-* **Camcorder & Home Video Titles:** Displays clean embedded video titles (from MP4 metadata/Mp3tag or `Videos.txt`) with title overlays on cards and formatted playback duration badges (e.g., `⏱️ 14:22`).
-* **Non-Destructive `Videos.txt` Override:** Add `Title`, `Date`, `Description`, `People`, `Tags`, `DVD`, and `Chapter` in `[Gallery Data]/Videos.txt` without modifying original MP4 files.
-
-### 4. 👤 People, Bios & Interactive Family Tree (`People.txt`)
-* **Lean Single-Avatar Architecture:** During indexing, only **one single default portrait** is generated per person (saving disk space and avoiding tens of thousands of duplicate files).
-* **Sorting & Quick-Jump Rail:** Sort people **📊 By Amount**, **🔤 First Name**, or **🔤 Last Name** (with family grouping and a left-edge **`A–Z` alphabet rail** to jump straight to any last name).
-* **Optional Person Bios (`People.txt`):** Add `Born`, `Died`, and `Note` in `[Gallery Data]/People.txt` to show subtle birth/death years on cards, an `ℹ` bio modal, and a person bio banner when filtering the timeline.
-* **Interactive Family Tree (`👥 Grid | 🌳 Family Tree`):** Add `Spouse`, `Parents`, and `Children` in `People.txt` (including 0-photo ancestors) to unlock a generational Family Tree with parent-aligned branches, color-coded connectors, **Auto-Fit** / zoom / drag-pan, and **Focus Branch** mode with a side bio & family panel.
-* **Custom Avatars & On-Demand Square Cropper:**
-  * **In-App Photo Browser & Cropper:** Click **📷 Change Photo** on any person to scroll through all the photos they appear in. Selecting any photo immediately opens the interactive **Square Selection Box Cropper** (`✂️ Crop Face`), pre-focused and zoomed over their face if metadata coordinates exist. You can drag, pan, and zoom to frame the portrait perfectly.
-  * **Instant Download / Permanent Storage:** Click **💾 Download** in the cropper to save `{PersonName}.jpg` and drop it directly into `[Gallery Data]/Custom Avatars/` to bake it permanently into the thumbdrive across all devices. You can also upload any external photo via **📁 Upload Custom**.
-  * **Permanent Drive Overrides:** Any image placed in `[Gallery Data]/Custom Avatars/{PersonName}.jpg` (or `.png`) takes immediate priority during indexing.
+* **Browse by Time, Folders, or Videos:** Jump across decades, years, and months on the timeline rail, explore your original folder layout, or switch to a dedicated videos and DVD chapters view.
+* **Find Anyone & Explore Your Family Tree:** Automatically groups tagged people into portrait cards, lets you filter to photos where specific people appear together, and builds an interactive multi-generation family tree with bios and dates.
+* **Instant Search & Keyword Tags:** Type in the search bar for live people and tag suggestions, combine multiple filters at once, or browse a colorful tag cloud to jump straight to matching memories.
+* **Full-Screen Viewer & Slideshow:** Zoom and pan around high-resolution photos, switch the mouse wheel between zooming and browsing, run an automatic slideshow, print cleanly, or look up where a file lives on your drive.
+* **Safe & Portable:** Drop one setup tool onto any USB drive or media folder—your original photos and videos are never altered, and the gallery opens offline on any computer.
 
 <p align="center">
   <img width="780" alt="People Portraits Grid View" src="https://github.com/user-attachments/assets/aa5b5b21-497a-485d-9039-862de3b2a3c5" />
   <br>
-  <em>People Grid view with automatically cropped face avatars and photo counts.</em>
+  <em>People Portraits grid with automatically cropped faces and photo counts.</em>
 </p>
 
 <p align="center">
   <img width="780" alt="Interactive Family Tree View" src="https://github.com/user-attachments/assets/46af959a-d509-4c43-803a-52dea0f82e61" />
   <br>
-  <em>Interactive generational Family Tree powered by <code>People.txt</code>.</em>
+  <em>Interactive Family Tree with zoom, pan, and click-to-focus lineage.</em>
 </p>
-
-### 5. 🏷️ Keyword Tags
-* **Interactive Tag Cloud:** Visual keyword cloud weighted by frequency, with toggles for pastel colors, text casing, and size scaling.
-* **Sort Options:** Sort keywords **📊 By Amount** or **🔤 By Name**.
-* Click any tag to instantly filter the timeline or folder view.
 
 <p align="center">
   <img width="780" alt="Keyword Tags Cloud View" src="https://github.com/user-attachments/assets/b6224c10-04f5-4f48-bec1-1ae201a40aa2" />
@@ -81,75 +54,19 @@ A standalone, portable photo and home video gallery designed for thumbdrives and
   <em>Keyword Tags cloud with pastel colors and frequency scaling.</em>
 </p>
 
----
+<!-- TODO: Add screenshot of Fullscreen Photo/Video Viewer (Lightbox) with topbar controls & slideshow -->
 
-## 🔍 Search & Filters
-
-* **Instant Search:** Type any name, tag, filename, title, or folder into the search bar at the top right.
-* **Active Filter Chips:** Shows active filters at the top of the stream. Click the `×` on any chip to remove it, or click **Clear All**.
-* **Collapsible Side Panel & Multi-Person Filtering:** Click **👥 Filters** to toggle the slide-out people and tags panel on Timeline and Folder views. Select multiple people at once to find photos where all selected people appear together.
+<!-- TODO: Add screenshot of Videos & DVD Chapters view -->
 
 ---
 
-## 🖼️ Fullscreen Shadowbox (Lightbox)
+## 🚀 Quick Start
 
-Click on any thumbnail to open the high-resolution viewer:
-
-* **Mouse Wheel Zoom:** Scroll up to zoom in (up to 600%), scroll down to zoom out.
-* **Click & Drag Pan:** Click and drag to inspect fine details across zoomed photos.
-* **Double-Click:** Quick toggle between 100% fit and 250% zoom.
-* **Print Photo (`🖨`):** Click the print button in the top-right controls (or press `P`) to open the full-resolution photo in a clean print window.
-* **3-Level Details Footer (`Full | Simple | Hide`):** Switch between **Full** (date, folder, `# of #`, resolution, file size, camera/EXIF exposure info, comment, people, and tags), **Simple** (date, folder, `# of #`, and people), and **Hide** (collapses the footer and keeps a floating `# of # • ▲ Show Details` pill in the bottom-right corner).
-* **Keyboard Shortcuts:**
-  * `←` / `→` : Previous / Next photo or video
-  * `Esc` : Close shadowbox or avatar picker
-  * `F` : Toggle Fullscreen mode
-  * `I` : Cycle details level (`Full` / `Simple` / `Hide`)
-  * `P` : Print current photo
-
----
-
-## 🛠️ Adding New Photos & Re-indexing
-
-If you add new photos or videos, rename folders, or drop custom portraits into `[Gallery Data]/Custom Avatars/`:
-
-1. Open the `[Gallery Data]` folder.
-2. Double-click **`build_gallery.bat`** (Windows) or run `python [Gallery Data]/build_gallery.py`.
-3. The script displays a colorized, reassuring update confirmation dialog:
-   * Displays the current application folder and lists all detected media folders.
-   * Explicitly reassures you that the indexer is **safe and non-destructive** and will **never touch or alter your original photos or videos**.
-   * Press **Enter** or type `y` to proceed.
-   * Type `n` to cancel without modifying anything.
-   *(You can also pass `-y` or `--yes` to skip the prompt for automated runs).*
-4. The indexer will automatically:
-   * Scan all media folders on the drive.
-   * Auto-rotate thumbnails according to EXIF orientation.
-   * Extract dates, titles, tags, and people face regions.
-   * Purge orphaned cache files to keep thumbdrive storage clean.
-   * Update `[Gallery Data]/gallery_data.js`.
-
----
-
-## ⚡ Creating a Drive Gallery on a New USB Drive (1-File Setup)
-
-It takes **one file and one click** to turn any thumbdrive or media folder into a complete Drive Gallery:
-- **First-time setup:** Drop **`Create.Gallery.exe`** (or **`Create.Gallery.py`**) from **[GitHub Releases](../../releases)** into the drive root and run it.
-- **Future updates:** Whenever you add, remove, or reorganize photos/videos, just run **`Update Gallery.bat`** inside `[Gallery Data]/` — everything else stays tucked away cleanly.
-
-### Option A: `Create.Gallery.exe` (Windows — No Python Needed)
-1. Download **`Create.Gallery.exe`** from **[GitHub Releases](../../releases)** and copy it to the root of your drive.
-2. Double-click **`Create.Gallery.exe`**.
-3. A confirmation screen will appear:
-   * Explains that it will create a safe photo gallery in `[Gallery Data]` to easily view your media.
-   * Confirms that it will **not touch or modify your media files**.
-   * Shows the detected media folders on the drive.
-4. Click **Create Gallery** (or press **Enter**). It automatically:
-   * Creates the `[Gallery Data]/` structure.
-   * Extracts `Gallery.html` into `[Gallery Data]/` and creates a clean `Open Photo Gallery.html` launcher in the drive root.
-   * Unpacks `[Gallery Data]/assets/icon.png` and generates `[Gallery Data]/assets/drive_icon.ico`.
-   * **Installs BOTH** `[Gallery Data]/build_gallery.exe` and `[Gallery Data]/build_gallery.py` inside `[Gallery Data]/`.
-   * Indexes all photos and videos on the drive and launches the gallery in your browser!
-   * *Once setup completes, it automatically cleans up the setup executable from the drive root.*
+### Prebuilt Release (Windows — No Installation Needed)
+1. Download **`Create.Gallery.exe`** from **[GitHub Releases](../../releases)** and copy it to the root of your USB drive or media folder.
+2. Double-click **`Create.Gallery.exe`** to open the setup wizard and review detected folders.
+3. Click **Create Gallery** — it indexes your media without touching any originals, sets up `[Gallery Data]/`, and cleans up the setup file from the root automatically.
+4. Double-click **`Open Photo Gallery.html`** in the drive root anytime to open your gallery in any browser.
 
 | 1. Drop `build_gallery.exe` on Drive | 2. Detect Media Folders |
 | :---: | :---: |
@@ -157,81 +74,140 @@ It takes **one file and one click** to turn any thumbdrive or media folder into 
 | **3. Indexing Photos & Metadata** | **4. Setup Complete Summary** |
 | <img width="420" alt="Wizard indexing photos" src="https://github.com/user-attachments/assets/3e2d6b83-9caf-4c09-bac7-882cd700fa82" /> | <img width="420" alt="Completed wizard summary" src="https://github.com/user-attachments/assets/ac0f3643-9eee-44ff-9f7c-9a14c66d2e98" /> |
 
-### Option B: `Create.Gallery.py` (Cross-Platform Python — Windows / macOS / Linux)
-1. Download **`Create.Gallery.py`** from **[GitHub Releases](../../releases)** (or copy `DRIVE_ROOT/[Gallery Data]/build_gallery.py`) to the root of your drive.
-2. Run `python Create.Gallery.py`.
-3. Press **Enter** on the confirmation screen.
-   * `Create.Gallery.py` is **100% self-contained**: it carries embedded base64 payloads of `Gallery.html` and `assets/icon.png`.
-   * It sets up `[Gallery Data]/`, indexes your media, copies itself to `[Gallery Data]/build_gallery.py`, and automatically removes itself from the drive root once the gallery is built!
+<details>
+<summary>Install and Run from Source (Windows / macOS / Linux)</summary>
+
+**Requirements:**
+- **Python 3.8+**
+- **FFmpeg** *(optional, for video & chapter thumbnails — `imageio-ffmpeg` can be installed automatically via pip)*
+
+**Steps:**
+1. Clone the repository or copy `DRIVE_ROOT/[Gallery Data]/build_gallery.py` to the root of your media drive:
+   ```bash
+   git clone https://github.com/MrKuenning/Drive-Gallery.git
+   ```
+2. Install Python dependencies (or let `build_gallery.py` offer to install missing packages automatically on first run):
+   ```bash
+   pip install Pillow PyQt6 pyexiv2 imageio-ffmpeg
+   ```
+3. Run the builder from your media drive root:
+   ```bash
+   python build_gallery.py
+   ```
+   *(Pass `--yes` for non-interactive CLI mode, or `--watch` to auto-rebuild when files change.)*
+4. Double-click **`Open Photo Gallery.html`** to launch the gallery.
+
+</details>
 
 ---
 
-## 📂 Drive Structure
+## 📖 Usage Guide
 
+### 1. Browsing by Timeline, Folders & Videos
+* **Timeline:** Use the left decade/year/month rail to jump to any date. Switch between **Newest**, **Oldest**, or **Random** (click again to reshuffle), toggle **Square / Mosaic** layout, and group by **None**, **Day**, **Month**, or **Year** (defaults to `Year`). Hover **⤢ Size** to adjust thumbnail size.
+* **Folders:** Browse your drive's original directory tree. Folders start contracted; use **⊞ Expand All** or **⊟ Contract All** to navigate quickly.
+* **Videos:** Switch between **Timeline**, **Detail**, and **📀 DVDs** (when DVD chapters are configured in `Videos.txt`). Empty tabs (Videos, People, Tags) hide automatically when no matching items exist.
+
+<!-- TODO: Add screenshot of Folder Tree Browser -->
+
+<!-- TODO: Add screenshot of Videos & DVD Chapters view -->
+
+### 2. Searching & Filtering
+* Type in the top search bar to see live **People** and **Tags** suggestions with item counts (clicking a suggestion jumps to the Timeline with that filter applied), or keep typing to match filenames, titles, folders, and comments.
+* Click **👥 Filters** to open the side panel. Enable **Allow Multiple filters** on the active filters bar to combine multiple people and tags together.
+
+<!-- TODO: Add screenshot of Search Autocomplete dropdown and Active Filters sidebar -->
+
+### 3. Viewing Photos, Zooming & Slideshow
+Click any thumbnail to open the fullscreen viewer:
+* **Mouse Wheel Mode (`Scroll: Zoom | Next / Prev`):** Toggle whether scrolling zooms in/out (up to 600%) or steps through images.
+* **Slideshow (`▶ Slideshow`):** Auto-plays photos at `3s`, `5s`, `8s`, or `12s` intervals and waits for videos to finish before advancing.
+* **Shortcuts & Tools:** Drag to pan, double-click to toggle zoom, `←` / `→` to step, `F` for fullscreen, `P` to print cleanly, `📁 Find File` to see the exact folder path from `Gallery Root`, and `I` to cycle details (`Full | Simple | Hide`).
+
+<!-- TODO: Add screenshot of Fullscreen Photo/Video Viewer (Lightbox) with topbar controls -->
+
+### 4. People, Bios & Family Tree (`People.txt`)
+* Click **👤 People** to view the **🌳 Family Tree** (default when relationships exist) or switch to **👥 Grid** in the top toolbar.
+* Use the centered filter box to narrow the Grid or highlight matching people in the Family Tree, and click any person in the tree to focus on their branch (`← Back to Tree` returns to the full view).
+
+### 5. Keyword Tags
+* Click **🏷️ Tags** to browse the tag cloud. Toggle **🎨 Colors** (pastel tints), **Text Case** (`Original | Aa Capitalized | ALL CAPS`), **📏 Scale by Amount**, and sort order (**📊 By Amount** or **🔤 By Name**).
+
+### 6. Updating & Extra Tools
+* Whenever you add or reorganize media, run **`[Gallery Data]/Update Gallery.bat`** (or `build_gallery.exe` / `build_gallery.py`).
+* Use **`Extra Tools/Tool - Family Tree Editor.py`** to visually edit `People.txt` relationships and bios, or **`Extra Tools/Tool - Custom Avatar Manager.py`** to crop and export custom portraits into `[Gallery Data]/Custom Avatars/`.
+
+<!-- TODO: Add screenshot of Extra Tools (Family Tree Editor / Custom Avatar Manager) -->
+
+---
+
+## ⚙️ All Features (Technical)
+
+<details>
+<summary>Click to expand full technical feature list</summary>
+
+* **Runtime & Packaging:**
+  * Python `3.8+` CLI & PyQt6 GUI wizard (`build_gallery.py`), compiled for Windows via PyInstaller `--onefile` (`Create.Gallery.exe` / `build_gallery.exe`).
+  * Uses `getattr(sys, "frozen", False)` and `sys._MEIPASS` for portable drive-root path anchoring regardless of drive letter, and extracts version-stamped (`v1.8.2`) assets (`Gallery.html`, `Update Gallery.bat`, `Make Your Own Drive Gallery Instructions.txt`, `Example Files/`, and itself).
+  * Forces UTF-8 console output (`sys.stdout.reconfigure(encoding="utf-8", errors="replace")`) to prevent Windows codepage crashes.
+* **Metadata & Media Indexing:**
+  * Reads EXIF/IPTC/XMP via `Pillow` and `pyexiv2` (`XMP-mwg-rs:RegionList` face coordinates, `XMP-MP:RegionPersonDisplayName`, `XMP-dc:Subject`, `IPTC:Keywords`, exposure/camera tags, and EXIF orientation).
+  * Parses optional `People.txt` (bios, `Born`/`Died`, bidirectional `Spouse`/`Parents`/`Children`), `Videos.txt` (`DVD`, `Chapter`, `Title`, `Date`, `Description`, `People`, `Tags`, `Thumb`), and `Gallery.txt` (`Title`, `Exclude` folder/subfolder/file patterns).
+  * Reads MP4 metadata via `ffprobe` and extracts video/chapter thumbnails via `ffmpeg` / `imageio-ffmpeg`.
+* **Zero-CORS Storage & Frontend Performance:**
+  * Compiles index into `window.GALLERY_DATA` (`gallery_data.js`) and packs WebP thumbnails into chunked `.js` files (`thumbs/pack_XXX.js` @ `35` items; `thumbs/chpack_XXX.js` @ `60` chapters) loaded lazily via `IntersectionObserver` with an LRU cache (`24` packs max).
+  * Pure HTML5/CSS3/Vanilla JS (`Gallery.html`) with progressive section/chunk DOM rendering for galleries over `250` items, `decoding="async"`, responsive CSS `@media` toolbar breakpoints (inline → `⚙ Sorting ▾` dropdown → hidden count badges), and `localStorage` state persistence.
+* **Family Tree Layout Engine:**
+  * Union-Find grouping merges spouses and siblings onto shared generation rows, top-down/bottom-up rank relaxation aligns in-laws directly above their children, connected components prevent unrelated families from interleaving, and 5-pass iterative X-alignment centers sibling blocks and parent units with SVG connector routing.
+
+</details>
+
+---
+
+## 📋 Additional Info
+
+### Configuration & Data Files
+* **`[Gallery Data]/Gallery.txt`:** Optional custom browser tab `Title:` and comma-separated `Exclude:` folders, subfolder paths, or filenames *(can also be placed in the drive root)*.
+* **`[Gallery Data]/People.txt`:** Optional `[Person Name]` blocks for birth/death dates, bios, and Family Tree relationships.
+* **`[Gallery Data]/Videos.txt`:** Optional `[filename.mp4]` blocks for video titles, dates, people, tags, and DVD chapters *(can be placed in `[Gallery Data]`, drive root, or alongside videos)*.
+* **`[Gallery Data]/Example Files/`:** Ready-to-edit templates (`Example People.txt`, `Example Videos.txt`, `Example Gallery.txt`).
+* **`[Gallery Data]/Custom Avatars/`:** Drop `{PersonName}.jpg` (or `.png`) here to permanently override auto-cropped face portraits.
+* **Cache & Preferences:** Packed thumbnails/chapters live in `[Gallery Data]/thumbs/`, face avatars in `[Gallery Data]/avatars/`, media index in `[Gallery Data]/gallery_data.js`, and user UI preferences in browser `localStorage`.
+
+### Project Structure
+
+<details>
+<summary>Click to expand repository structure</summary>
+
+```text
+App1 - Drive App/
+├── DRIVE_ROOT/
+│   ├── Open Photo Gallery.html                  # Cross-platform root launcher
+│   ├── [Gallery Data]/
+│   │   ├── Gallery.html                         # Standalone offline gallery app
+│   │   ├── build_gallery.py                     # Portable Python builder & PyQt6 wizard
+│   │   ├── Update Gallery.bat                   # 1-click gallery updater
+│   │   ├── Make Your Own Drive Gallery Instructions.txt
+│   │   ├── Example Files/
+│   │   │   ├── Example Gallery.txt
+│   │   │   ├── Example People.txt
+│   │   │   └── Example Videos.txt
+│   │   ├── Custom Avatars/
+│   │   │   └── README.txt
+│   │   ├── assets/
+│   │   │   ├── icon.png
+│   │   │   └── drive_icon.ico
+│   │   ├── thumbs/                              # Chunked WebP pack_*.js & chpack_*.js (ignored)
+│   │   ├── avatars/                             # Cropped face portraits (ignored)
+│   │   └── gallery_data.js                      # Generated zero-CORS media index (ignored)
+│   └── Test Media/                              # Local sample media (ignored)
+├── Extra Tools/
+│   ├── Tool - Custom Avatar Manager.py          # Desktop portrait cropper & exporter
+│   └── Tool - Family Tree Editor.py             # Visual People.txt family tree editor
+├── Releases/                                    # Release build outputs & test flash drive
+├── CHANGELOG.md
+├── LICENSE
+└── README.md
 ```
-<Drive Root>/
-├── Open Photo Gallery.html              # 1-click cross-platform launcher (opens [Gallery Data]/Gallery.html)
-├── [Gallery Data]/                # Self-contained application folder
-│   ├── Gallery.html               # Standalone gallery web app
-│   ├── gallery_data.js            # Zero-CORS offline data index
-│   ├── build_gallery.exe          # Standalone builder & updater (runs without Python)
-│   ├── build_gallery.py           # Portable Python source builder & updater
-│   ├── Update Gallery.bat         # 1-click index updater (auto-detects .exe or python)
-│   ├── Make Your Own Drive Gallery Instructions.txt # Setup & advanced features guide
-│   ├── People.txt                 # Optional person bios & Family Tree relationships
-│   ├── Videos.txt                 # Optional video descriptions, people tags & DVD chapters
-│   ├── thumbs/                    # Generated photo & video thumbnails
-│   ├── avatars/                   # Generated facial portrait crops
-│   ├── Custom Avatars/            # Drop {PersonName}.jpg here for custom portraits
-│   ├── app_icon.png               # High-res app icon (1024x1024)
-│   ├── favicon.png                # Browser tab icon
-│   ├── app_icon.ico               # Windows shortcut icon
-│   ├── README.md                  # Detailed user guide
-│   └── CHANGELOG.md               # Version history & release notes
-└── <Your Media Folders>/          # Folders containing photos and videos (e.g., DVD, Years, etc.)
-```
 
----
-
-## ⚙️ Standalone Executable (.exe) & Runtime Architecture
-
-To allow non-technical Windows users without Python to initialize and maintain galleries, `build_gallery.py` can be compiled into a standalone Windows executable (`Create Gallery.exe` / `build_gallery.exe`) via **PyInstaller**. 
-
-Because PyInstaller `--onefile` packages unpack into a temporary cache directory at runtime, specific architectural handling was implemented:
-
-### 1. Drive Path Resolution (`sys.frozen` vs `%TEMP%`)
-* In PyInstaller `--onefile` mode, `__file__` does **not** point to the thumbdrive; it points to `C:\Users\<User>\AppData\Local\Temp\_MEIxxxx\`.
-* To prevent the script from looking for photos in Windows Temp, `get_env_paths()` checks `getattr(sys, 'frozen', False)`.
-* When frozen, it resolves `sys.executable`, which accurately anchors the script to the root of the physical thumbdrive (e.g., `E:\Create Gallery.exe`), ensuring all media folders, relative links, and `[Gallery Data]` assets are created in the correct location regardless of the assigned drive letter.
-
-### 2. Dual-Engine Extraction (`sys._MEIPASS`)
-* When `Create Gallery.exe` runs for the first time, it provisions **both** maintenance engines into `[Gallery Data]/`:
-  * Copies `sys.executable` to `[Gallery Data]/build_gallery.exe` (enabling future re-indexing without Python).
-  * Extracts the raw `build_gallery.py` script bundled inside `sys._MEIPASS` into `[Gallery Data]/build_gallery.py` (preserving open-source access for Mac/Linux users or Python developers).
-* The batch launcher (`build_gallery.bat`) prioritizes `build_gallery.exe` if present, falling back gracefully to `python build_gallery.py`.
-
-### 3. Windows Console & Pipeline Encoding Safeguards
-* Standard Windows consoles (PowerShell and `cmd.exe`) often default to legacy OEM or ANSI codepages (such as `cp1252` or `cp437`), particularly in non-interactive or redirected input streams (e.g. `echo y | app.exe`).
-* To prevent crashes from `UnicodeEncodeError`:
-  * `build_gallery.py` forces UTF-8 stream reconfiguration on startup: `sys.stdout.reconfigure(encoding='utf-8', errors='replace')`.
-  * Console tree diagrams and status badges utilize cross-compatible ASCII fallbacks (`|--`, `\--`, `[+]`, `[OK]`) rather than multi-byte Unicode box-drawing characters.
-
-### 4. Embedded Self-Sufficient Icons & Branding
-* To ensure fresh drives never suffer from missing logo images or blank browser tabs, `build_gallery.py` embeds the raw application favicon as an internal base64 constant (`EMBEDDED_FAVICON_B64`).
-* On first run, it extracts `[Gallery Data]/assets/icon.png` and automatically synthesizes a multi-resolution Windows icon file (`[Gallery Data]/assets/drive_icon.ico` with 16x16, 32x32, 48x48, and 64x64 sub-bitmaps) using Pillow.
-
-### 5. Development Workflow
-* **Active Development:** Future features, optimizations, and bugfixes are made directly in `[Gallery Data]/build_gallery.py`.
-* **Compilation on Release:** Once a feature set in `build_gallery.py` is tested and verified, recompile the standalone binary using:
-  ```powershell
-  pyinstaller --onefile --name "Create Gallery" --icon "[Gallery Data]\drive_icon.ico" --add-data "[Gallery Data]\build_gallery.py;." --distpath "[Gallery Data]\dist" --workpath "scratch\build" "[Gallery Data]\build_gallery.py"
-  ```
-  Then place the resulting `.exe` into `[Gallery Data]/Create Gallery.exe` and `[Gallery Data]/build_gallery.exe`.
-
----
-
-## 🔒 Privacy & Architecture
-
-* **Zero Cloud / Zero Tracking:** 100% of thumbnails and data are generated and stored locally on the drive.
-* **Zero CORS Issues:** Uses pre-compiled JavaScript data payloads (`gallery_data.js`), allowing browsers to load full metadata seamlessly under the `file://` protocol without security warnings or blocked requests.
-
+</details>
